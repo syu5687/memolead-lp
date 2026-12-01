@@ -1,0 +1,237 @@
+@charset "utf-8";
+/* @version v0002 | 2026-12-01 | 成人式振袖展示会 お問い合わせフォーム（カレンダー廃止・来館日ボタン化） */
+
+.form {
+	padding: 10px 0 60px;
+}
+.rcs-form {
+	width: 85%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 32px 28px;
+	background: #fff;
+	border-radius: 8px;
+	text-align: left;
+	font-family: 'Noto Sans JP', sans-serif;
+	font-size: 15px;
+	color: #333;
+	box-sizing: border-box;
+}
+.rcs-form *,
+.rcs-form *::before,
+.rcs-form *::after {
+	box-sizing: border-box;
+}
+.rcs-form [hidden] {
+	display: none !important;
+}
+.rcs-field {
+	margin-bottom: 28px;
+}
+.rcs-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 10px;
+	font-weight: bold;
+	font-size: 15px;
+}
+.rcs-req,
+.rcs-opt {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: bold;
+	line-height: 1.8;
+}
+.rcs-req {
+	background: #d0453b;
+	color: #fff;
+}
+.rcs-opt {
+	background: #eee;
+	color: #777;
+}
+.rcs-note {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #777;
+}
+
+.rcs-input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	background: #fff;
+	font-size: 16px;
+	font-family: inherit;
+	color: #333;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.rcs-input:focus {
+	outline: none;
+	border-color: var(--bgP-color, #f08984);
+	box-shadow: 0 0 0 3px rgba(240, 137, 132, .25);
+}
+.rcs-input::placeholder {
+	color: #bbb;
+}
+.rcs-input--tel {
+	max-width: 260px;
+}
+.rcs-textarea {
+	min-height: 140px;
+	resize: vertical;
+	line-height: 1.7;
+}
+.rcs-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.rcs-choices {
+	display: grid;
+	gap: 10px;
+}
+.rcs-choices--2 {
+	grid-template-columns: 1fr 1fr;
+}
+.rcs-choices--dates {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rcs-choices--times {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rcs-choice {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+.rcs-choice input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.rcs-choice span {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 100%;
+	padding: 12px 14px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	line-height: 1.5;
+	transition: border-color .2s, background-color .2s;
+}
+.rcs-choice span::before {
+	content: "";
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	border: 2px solid #bbb;
+	border-radius: 50%;
+	background: #fff;
+	transition: border .2s;
+}
+.rcs-choice input:checked + span {
+	border-color: var(--bgP-color, #f08984);
+	background: #fff4f3;
+}
+.rcs-choice input:checked + span::before {
+	border: 6px solid var(--bgP-color, #f08984);
+}
+.rcs-choice.is-disabled {
+	opacity: .4;
+	cursor: not-allowed;
+}
+.rcs-choice input:focus-visible + span {
+	box-shadow: 0 0 0 3px rgba(240, 137, 132, .35);
+}
+
+.rcs-hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.rcs-msg {
+	min-height: 1em;
+	margin: 0 0 12px;
+	font-size: 14px;
+	text-align: center;
+}
+.rcs-msg.is-err {
+	color: #d0453b;
+	font-weight: bold;
+}
+.rcs-submit {
+	display: block;
+	width: 100%;
+	padding: 16px;
+	border: none;
+	border-radius: 40px;
+	background: var(--bgP-color, #f08984);
+	color: #fff;
+	font-size: 17px;
+	font-weight: bold;
+	font-family: inherit;
+	letter-spacing: .1em;
+	cursor: pointer;
+	transition: opacity .2s;
+}
+.rcs-submit:hover {
+	opacity: .8;
+}
+.rcs-submit:disabled {
+	opacity: .5;
+	cursor: wait;
+}
+
+@media (max-width: 768px) {
+	.rcs-form {
+		width: 92%;
+		padding: 24px 16px;
+	}
+	.rcs-choices--2 {
+		grid-template-columns: 1fr;
+	}
+	.rcs-choices--times {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* --- サンクスページ --- */
+.rcs-thanks {
+	width: 85%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 80px 0;
+	font-family: 'Noto Sans JP', sans-serif;
+	font-size: 15px;
+	line-height: 2;
+}
+.rcs-thanks-title {
+	margin-bottom: 30px;
+	font-family: 'Noto Serif JP', serif;
+	font-size: 24px;
+	font-weight: bold;
+	color: var(--bgP-color, #f08984);
+}
+.rcs-thanks .rcs-note {
+	margin: 30px 0 40px;
+}
+.rcs-thanks-back {
+	box-sizing: border-box;
+	max-width: 320px;
+	margin: 0 auto;
+	text-decoration: none;
+}
+.rcs-thanks-back:hover {
+	color: #fff;
+}

@@ -22,12 +22,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<!-- <link rel="stylesheet" href="./_assets/js/slickslider/slick.css">
 	<link rel="stylesheet" href="./_assets/js/slickslider/slick-theme.css"> -->
 	<link rel="stylesheet" type="text/css" href="./_assets/css/index.css?1">
+	<link rel="stylesheet" type="text/css" href="./_assets/css/form.css?2">
 
 	<script type="text/javascript" src="./_assets/js/jquery-3.7.1.min.js"></script>
 	<!-- <script type="text/javascript" src="./_assets/js/slickslider/slick.js"></script> -->
 	<script src="https://ajaxzip3.github.io/ajaxzip3.js" charset="UTF-8"></script>
-	<script src="https://business.form-mailer.jp/formfiles/js/embed.js"></script>
 	<script type="text/javascript" src="./_assets/js/script.js"></script>
+	<script src="./_assets/js/form.js?2" defer></script>
 </head>
 
 <body>
@@ -282,7 +283,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			</div>
 		</div>
 		<div class="form">
-			<div class="formmailer-embed" data-form-hash="902e5e2f331829" data-form-host="business.form-mailer.jp"></div>
+			<form id="rcsForm" class="rcs-form">
+				<div class="rcs-field">
+					<p class="rcs-label">お問い合わせ内容<span class="rcs-req">必須</span></p>
+					<div class="rcs-choices rcs-choices--2">
+						<label class="rcs-choice"><input type="radio" name="inquiry" value="visit" required checked><span>来館問い合わせ</span></label>
+						<label class="rcs-choice"><input type="radio" name="inquiry" value="consult"><span>予定が合わない方はいつでも相談</span></label>
+					</div>
+					<p id="rcsDatesClosed" class="rcs-note" hidden>来館予約の受付は終了しました。ご相談は「予定が合わない方はいつでも相談」からお問い合わせください。</p>
+				</div>
+
+				<div data-show="visit">
+					<div class="rcs-field">
+						<p class="rcs-label">来館希望日<span class="rcs-req">必須</span></p>
+						<div id="rcsDates" class="rcs-choices rcs-choices--dates"></div>
+					</div>
+					<div class="rcs-field" id="rcsTimeField" hidden>
+						<p class="rcs-label">来館希望時間<span class="rcs-req">必須</span></p>
+						<div id="rcsTimes" class="rcs-choices rcs-choices--times"></div>
+					</div>
+				</div>
+
+				<div data-show="consult" hidden>
+					<div class="rcs-field">
+						<label class="rcs-label" for="rcsConsult">ご相談内容<span class="rcs-req">必須</span></label>
+						<textarea id="rcsConsult" name="consult" class="rcs-input rcs-textarea" rows="6" maxlength="2000" required></textarea>
+					</div>
+				</div>
+
+				<div class="rcs-field">
+					<p class="rcs-label">名前<span class="rcs-req">必須</span></p>
+					<div class="rcs-row">
+						<input type="text" name="sei" class="rcs-input" placeholder="姓" maxlength="30" autocomplete="family-name" aria-label="姓" required>
+						<input type="text" name="mei" class="rcs-input" placeholder="名" maxlength="30" autocomplete="given-name" aria-label="名" required>
+					</div>
+				</div>
+				<div class="rcs-field">
+					<p class="rcs-label">ふりがな<span class="rcs-req">必須</span></p>
+					<div class="rcs-row">
+						<input type="text" name="seiKana" class="rcs-input" placeholder="せい" maxlength="30" aria-label="せい" required>
+						<input type="text" name="meiKana" class="rcs-input" placeholder="めい" maxlength="30" aria-label="めい" required>
+					</div>
+				</div>
+				<div class="rcs-field">
+					<label class="rcs-label" for="rcsTel">電話番号<span class="rcs-req">必須</span></label>
+					<input type="tel" id="rcsTel" name="tel" class="rcs-input rcs-input--tel" placeholder="090-1234-5678" maxlength="20" autocomplete="tel" inputmode="tel" required>
+				</div>
+				<div class="rcs-field">
+					<label class="rcs-label" for="rcsEmail">メールアドレス<span class="rcs-opt">任意</span></label>
+					<input type="email" id="rcsEmail" name="email" class="rcs-input" placeholder="info@example.com" maxlength="254" autocomplete="email">
+					<p class="rcs-note">ご入力いただくと、受付確認メールをお送りします。</p>
+				</div>
+				<div class="rcs-field">
+					<label class="rcs-label" for="rcsNote">その他、ご相談内容など<span class="rcs-opt">任意</span></label>
+					<textarea id="rcsNote" name="note" class="rcs-input rcs-textarea" rows="6" maxlength="2000"></textarea>
+				</div>
+				<div class="rcs-hp" aria-hidden="true">
+					<label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+				</div>
+
+				<p id="rcsFormMsg" class="rcs-msg" role="alert"></p>
+				<button type="submit" id="rcsSubmit" class="rcs-submit">送信する</button>
+			</form>
 		</div>
 	</div>
 
