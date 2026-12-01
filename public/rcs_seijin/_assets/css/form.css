@@ -1,14 +1,13 @@
 @charset "utf-8";
-/* @version v0002 | 2026-12-01 | 成人式振袖展示会 お問い合わせフォーム（カレンダー廃止・来館日ボタン化） */
+/* @version v0003 | 2026-12-01 | 成人式振袖展示会 お問い合わせフォーム（PCもスマホ幅で表示するため、スマホ用の指定を基本に統合） */
 
 .form {
 	padding: 10px 0 60px;
 }
 .rcs-form {
-	width: 85%;
-	max-width: 640px;
+	width: 92%;
 	margin: 0 auto;
-	padding: 32px 28px;
+	padding: 24px 16px;
 	background: #fff;
 	border-radius: 8px;
 	text-align: left;
@@ -98,13 +97,13 @@
 	gap: 10px;
 }
 .rcs-choices--2 {
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 1fr;
 }
 .rcs-choices--dates {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .rcs-choices--times {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .rcs-choice {
 	position: relative;
@@ -191,19 +190,6 @@
 .rcs-submit:disabled {
 	opacity: .5;
 	cursor: wait;
-}
-
-@media (max-width: 768px) {
-	.rcs-form {
-		width: 92%;
-		padding: 24px 16px;
-	}
-	.rcs-choices--2 {
-		grid-template-columns: 1fr;
-	}
-	.rcs-choices--times {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 }
 
 /* --- サンクスページ --- */

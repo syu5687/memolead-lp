@@ -15,6 +15,7 @@
 
 /* --- 基本スタイル --- */
 body {
+	margin: 0;
 	background-color:var(--bg-color);
 	font-size: 13px;
 	line-height: 1.7;
@@ -51,8 +52,10 @@ a:hover {
 
 /* --- レイアウト & コンポーネント --- */
 #content {
-	width: 70%;
+	position: relative;
+	max-width: 430px;
 	margin: 0 auto;
+	box-shadow: 0 0 40px rgba(0, 0, 0, .18);
 	background-image: url("../img/bg.png");
 	background-color: #fff;
 	background-repeat: repeat;
@@ -147,6 +150,18 @@ a:hover {
 	padding-top: 65px;
 }
 
+
+/* --- PC表示：中央にスマホ幅のLP（ftk-amu05 と同じ考え方。背景画像はなし） --- */
+footer {
+	max-width: 430px;
+	margin: 0 auto;
+	padding: 16px 0;
+	background: #fff;
+	box-shadow: 0 0 40px rgba(0, 0, 0, .18);
+}
+footer p {
+	margin: 0;
+}
 
 /* --- フッター --- */
 #footer {
