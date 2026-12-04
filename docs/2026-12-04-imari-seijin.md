@@ -23,5 +23,13 @@
 ## Worker
 `tools/imari-seijin` で `npx wrangler deploy`。
 必要secret：`BREVO_API_KEY`。`npx wrangler secret put BREVO_API_KEY` で入力（キーをGitやチャットへ貼り付けない）。
-初期OPEN未設定は受付停止。`OPEN=true` をvarsで設定し、SANDBOX=trueでBrevo公式dropによる形式テスト後、SANDBOXを解除して本番化する。
+初期OPEN未設定は受付停止。wrangler.tomlのvarsで `OPEN=true`、`SANDBOX=false` を管理。停止する場合はOPEN=falseにして再デプロイ。
 キーは既存同用途のものを使用。APIキー・申込者情報はログに出さない。
+
+## 検証記録（2026-12-04）
+- Worker単体テスト6件通過。JavaScript構文チェック・Wrangler dry-run通過。
+- スマホ320px（文字特大）と390pxで横はみ出しなし。会場変更で希望日がリセットされ、会場別の日程になることを確認。
+- Brevoキーを指定ローカルファイルからWorker secretへ直接登録。値の画面出力・Git保存なし。
+- Brevo公式サンドボックスdropで担当者通知と自動返信が両方受理（HTTP 200、ok/user=true）。実メールは配信していない。
+- Cloud Build成功後、指定URLのHTTP 200を確認。公開フォームから入力→確認→送信完了までサンドボックスでE2E通過。
+- 最終状態：OPEN=true、SANDBOX=false。受信箱への実際の到達確認は未実施。
