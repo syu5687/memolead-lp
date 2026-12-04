@@ -33,3 +33,12 @@
 - Brevo公式サンドボックスdropで担当者通知と自動返信が両方受理（HTTP 200、ok/user=true）。実メールは配信していない。
 - Cloud Build成功後、指定URLのHTTP 200を確認。公開フォームから入力→確認→送信完了までサンドボックスでE2E通過。
 - 最終状態：OPEN=true、SANDBOX=false。受信箱への実際の到達確認は未実施。
+
+## 通知先追加（2026-12-04 / Worker v20261204-0002）
+担当者通知のTo：
+- mk@emanet.jp
+- uragou-rin@memolead.co.jp
+- rin.tvxq.102@icloud.com
+- sakaiasa@memolead.com
+- nishikawamino@memolead.com
+申込者への自動返信先は入力されたメールアドレス。通知先追加に伴う実配信テストは行わず、モックテストで5宛先の一致を検証。
