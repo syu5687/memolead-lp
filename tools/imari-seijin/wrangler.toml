@@ -1,0 +1,14 @@
+# @version v20261204-0001 | 2026-12-04 | imari-seijin
+name = "memolead-imari-seijin"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+OPEN = "true"
+SANDBOX = "false"
+
+[[ratelimits]]
+name = "SUBMISSIONS"
+namespace_id = "12042026"
+simple = { limit = 5, period = 60 }

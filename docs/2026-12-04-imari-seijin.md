@@ -1,0 +1,35 @@
+# 伊万里 成人式衣裳展示会 申込フォーム
+
+@version v20261204-0001 | 2026-12-04
+
+## 変更計画
+- 目的：LPではなく来館希望申込の受付。通知先は mk@emanet.jp、自動返信あり。
+- 新規：public/imari/seijin/index.html、imari/seijin/index.php、tools/imari-seijin/（Worker）。
+- 既存のフォーム・共通Apache設定・DBの変更なし。DB保存なし。Brevoコンタクト登録なし。Cronなし。
+- 指定URLの専用PHP入口からpublic内のHTMLを表示。既存URLの書き換えなし。
+- Workerは独立。OPENフラグ、バックエンド検証、同一IPあたり5件/分、ハニーポット、最短入力時間、Brevo UUID冪等キー。
+- 本番反映：Workerデプロイとsecret登録・サンドボックス検証後、対象ファイルだけcommit/pushしCloud Buildを確認。
+- ロールバック：新規コミットをrevert。WorkerはOPEN=falseで受付停止可能。
+- 完了条件：指定URL200、入力→確認→送信完了、Brevo形式受理。実メールの着信確認は別途。
+
+## 仕様
+- 伊万里：2027-01-22/23/24、山本：2027-01-23/24。
+- 希望時間：10:00〜16:00、30分単位（定員管理・確約ではなく来館希望）。
+- 会場、希望日、希望時間、氏名、ふりがな、電話、メール必須。相談内容任意。同意必須。
+- 個人情報はメール送信にだけ利用。ログ・DB・ブラウザ永続ストレージへ保存しない。
+- 自動返信に受付内容と予約未確定の説明。管理者通知が成功したときだけ受付成功。
+- WorkerソースはWeb非公開にするため tools/imari-seijin/.htaccess で配信拒否。
+
+## Worker
+`tools/imari-seijin` で `npx wrangler deploy`。
+必要secret：`BREVO_API_KEY`。`npx wrangler secret put BREVO_API_KEY` で入力（キーをGitやチャットへ貼り付けない）。
+初期OPEN未設定は受付停止。wrangler.tomlのvarsで `OPEN=true`、`SANDBOX=false` を管理。停止する場合はOPEN=falseにして再デプロイ。
+キーは既存同用途のものを使用。APIキー・申込者情報はログに出さない。
+
+## 検証記録（2026-12-04）
+- Worker単体テスト6件通過。JavaScript構文チェック・Wrangler dry-run通過。
+- スマホ320px（文字特大）と390pxで横はみ出しなし。会場変更で希望日がリセットされ、会場別の日程になることを確認。
+- Brevoキーを指定ローカルファイルからWorker secretへ直接登録。値の画面出力・Git保存なし。
+- Brevo公式サンドボックスdropで担当者通知と自動返信が両方受理（HTTP 200、ok/user=true）。実メールは配信していない。
+- Cloud Build成功後、指定URLのHTTP 200を確認。公開フォームから入力→確認→送信完了までサンドボックスでE2E通過。
+- 最終状態：OPEN=true、SANDBOX=false。受信箱への実際の到達確認は未実施。
