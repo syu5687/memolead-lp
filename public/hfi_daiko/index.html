@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- @version v0007 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム | /public/hfi_daiko/ -->
+<!-- @version v0008 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム | /public/hfi_daiko/ -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="v0007">
+<meta name="version" content="v0008">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -38,7 +38,7 @@
 
   <div class="info" hidden><dl>
     <div class="row"><dt>対象</dt><dd>20名様以上のご宴会</dd></div>
-    <div class="row"><dt>会場</dt><dd>ホテルフラッグス諫早<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E8%AB%AB%E6%97%A9%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%AB%AB%E6%97%A9%E5%B8%82%E9%87%91%E8%B0%B7%E7%94%BA8-7" target="_blank" rel="noopener">〒854-0032 長崎県諫早市金谷町8-7</a></dd></div>
+    <div class="row"><dt>会場</dt><dd>ホテルフラッグス諫早<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E8%AB%AB%E6%97%A9%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%AB%AB%E6%97%A9%E5%B8%82%E9%87%91%E8%B0%B7%E7%94%BA8-7" target="_blank" rel="noopener">〒854-0004 長崎県諫早市金谷町8-7</a></dd></div>
     <div class="row"><dt>料金</dt><dd><p class="sub">お一人様・税込（料理・飲み放題・サポート込み）</p><table id="priceTable"></table></dd></div>
     <div class="row"><dt>ご利用の流れ</dt><dd><ul><li>お問い合わせ・ご相談</li><li>内容のお打ち合わせ</li><li>進行表・各種手配</li><li>当日のサポート</li></ul></dd></div>
     <div class="row"><dt>お問い合わせ</dt><dd><a href="tel:0957223360">0957-22-3360</a><br>宴会予約担当／9:00〜18:00</dd></div>
@@ -105,7 +105,7 @@
   <section id="done"><h2>お申し込みを承りました</h2><p>ご入力のメールアドレスへ受付確認メールをお送りしました。<br>宴会予約担当より改めてご連絡いたします。<br>お急ぎの場合は <a href="tel:0957223360">0957-22-3360</a>（9:00〜18:00）まで。</p></section>
 </div>
 
-<footer>ホテルフラッグス諫早　〒854-0032 長崎県諫早市金谷町8-7　TEL <a href="tel:0957223360">0957-22-3360</a></footer>
+<footer>ホテルフラッグス諫早　〒854-0004 長崎県諫早市金谷町8-7　TEL <a href="tel:0957223360">0957-22-3360</a></footer>
 
 <div class="fs-ctrl" role="group" aria-label="文字サイズ変更">
   <span class="fs-label">文字サイズ</span>
@@ -119,6 +119,8 @@ const CONFIG = {
   ENDPOINT: "https://memolead-hfi-daiko.mk-cbe.workers.dev/submit",
   FORM_NAME: "ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム",
   MIN_PEOPLE: 20,
+  /* 料金の目安（概算）を表示・送信するか。false=非表示（メールにも載せない） */
+  SHOW_ESTIMATE: false,
   /* 開催希望日：今日から何日後以降を選べるようにするか（1=明日以降） */
   MIN_DAYS_AHEAD: 1,
   /* ★プラン・料金（チラシ準拠／お一人様・税込）。料金改定時はここだけ差し替え */
@@ -212,7 +214,7 @@ function updateEstimate(){
   const box=$("estimate"), val=$("estimateVal");
   if(!p||!c){box.hidden=true;return null;}
   const unit=p.prices[c.id];
-  box.hidden=false;
+  box.hidden=!CONFIG.SHOW_ESTIMATE;
   if(n>=CONFIG.MIN_PEOPLE){ val.innerHTML=`${p.name}・${c.name}<br>お一人様 ${yen(unit)}円 × ${n}名様 ＝ <b>${yen(unit*n)}</b>円（税込）`; return {unit,total:unit*n}; }
   val.innerHTML=`${p.name}・${c.name}<br>お一人様 <b>${yen(unit)}</b>円（税込）`;
   return {unit,total:null};
@@ -231,7 +233,7 @@ form.addEventListener("submit",async e=>{
   const d={plan:g("plan"),course:g("course"),
     unitPrice:est?`お一人様 ${yen(est.unit)}円（税込）`:"",
     people:people?`${people}名`:"",
-    estimate:est&&est.total?`${yen(est.total)}円（税込・目安）`:"",
+    estimate:CONFIG.SHOW_ESTIMATE&&est&&est.total?`${yen(est.total)}円（税込・目安）`:"",
     scene:withOther("scene","sceneOther"),
     date1:dateLabel(g("date1")),date2:dateLabel(g("date2")),startTime:g("startTime"),
     org:g("org"),name:g("name"),tel:g("tel"),email:g("email"),
