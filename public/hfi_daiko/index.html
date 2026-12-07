@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- @version v0007 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム | /public/hfi_daiko/ -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="version" content="v0007">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>幹事おまかせサポートプラン お申し込みフォーム｜ホテルフラッグス諫早</title>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KG9CZ8Q4');</script>
+<link rel="stylesheet" href="_assets/css/form.css?v=v0007">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9CZ8Q4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<p class="site">ホテルフラッグス諫早</p>
+
+<div class="card">
+  <div class="head">
+    <span class="period">料理・飲み放題込み｜20名様以上</span>
+    <h1>幹事おまかせサポートプラン</h1>
+    <p>お申し込みフォーム</p>
+  </div>
+
+  <figure class="flyer">
+    <a href="_assets/img/flyer.jpg" target="_blank" rel="noopener"><img src="_assets/img/flyer.jpg" width="1086" height="1448" alt="幹事おまかせサポートプラン チラシ。ライト・スタンダード・プレミアムの3つのサポートと、ビュッフェ・卓盛り・会席の料金表"></a>
+    <figcaption>画像をタップすると拡大して見られます</figcaption>
+  </figure>
+
+  <div class="notice" hidden>
+    <p class="nt">宴会の準備から当日の進行まで</p>
+    <p>ホテルが<b>まるごとサポート</b>します。お申し込み後、宴会予約担当よりご連絡し、内容のお打ち合わせを進めます。</p>
+  </div>
+
+  <div class="info" hidden><dl>
+    <div class="row"><dt>対象</dt><dd>20名様以上のご宴会</dd></div>
+    <div class="row"><dt>会場</dt><dd>ホテルフラッグス諫早<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E8%AB%AB%E6%97%A9%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%AB%AB%E6%97%A9%E5%B8%82%E9%87%91%E8%B0%B7%E7%94%BA8-7" target="_blank" rel="noopener">〒854-0032 長崎県諫早市金谷町8-7</a></dd></div>
+    <div class="row"><dt>料金</dt><dd><p class="sub">お一人様・税込（料理・飲み放題・サポート込み）</p><table id="priceTable"></table></dd></div>
+    <div class="row"><dt>ご利用の流れ</dt><dd><ul><li>お問い合わせ・ご相談</li><li>内容のお打ち合わせ</li><li>進行表・各種手配</li><li>当日のサポート</li></ul></dd></div>
+    <div class="row"><dt>お問い合わせ</dt><dd><a href="tel:0957223360">0957-22-3360</a><br>宴会予約担当／9:00〜18:00</dd></div>
+  </dl></div>
+
+  <form id="theForm" novalidate>
+    <h2 class="sec">お申し込み</h2>
+    <p class="legend"><span class="req">必須</span> は入力が必要な項目です。</p>
+
+    <div class="field"><span class="lb">サポートプラン <span class="req">必須</span></span>
+      <div class="opts" id="plans"></div></div>
+
+    <div class="field"><span class="lb">お料理 <span class="req">必須</span></span>
+      <div class="opts" id="courses"></div></div>
+
+    <div class="field"><span class="lb">人数 <span class="req">必須</span></span>
+      <span class="people"><input type="number" name="people" id="people" inputmode="numeric" min="20" max="500" step="1" placeholder="20"><span>名様</span></span>
+      <span class="hint">20名様以上からご利用いただけます。概算で構いません。</span></div>
+
+    <div class="estimate" id="estimate" hidden>
+      <p class="et">ご料金の目安</p>
+      <p class="ev" id="estimateVal"></p>
+      <p class="en">※正式なお見積りは打ち合わせ時にご案内します。</p>
+    </div>
+
+    <div class="field"><span class="lb">ご利用シーン <span class="req">必須</span></span>
+      <div class="opts c2" id="scenes"></div>
+      <label class="other-box" id="sceneOtherBox" hidden><input type="text" name="sceneOther" maxlength="100" placeholder="その他の内容（例：OB会、社内表彰の打ち上げ）"></label></div>
+
+    <div class="row2">
+      <label class="field"><span class="lb">開催希望日（第1希望） <span class="req">必須</span></span>
+        <input type="date" name="date1" id="date1"></label>
+      <label class="field"><span class="lb">開催希望日（第2希望） <span class="opt">任意</span></span>
+        <input type="date" name="date2" id="date2"></label>
+    </div>
+
+    <label class="field"><span class="lb">開始希望時間 <span class="opt">任意</span></span>
+      <select name="startTime" id="startTime"><option value="">選択してください</option></select></label>
+
+
+    <label class="field"><span class="lb">幹事様のお名前 <span class="req">必須</span></span>
+      <input type="text" name="name" autocomplete="name" placeholder="例）諫早 太郎"></label>
+
+    <label class="field"><span class="lb">団体名・会社名 <span class="opt">任意</span></span>
+      <input type="text" name="org" autocomplete="organization" placeholder="会社・グループでお申し込みの場合"></label>
+
+    <label class="field"><span class="lb">メールアドレス <span class="req">必須</span></span>
+      <input type="email" name="email" autocomplete="email" placeholder="例）name@example.com">
+      <span class="hint">受付確認メールをお送りします。</span></label>
+
+    <label class="field"><span class="lb">電話番号 <span class="req">必須</span></span>
+      <input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678"></label>
+
+
+
+    <label class="field"><span class="lb">ご質問・ご要望など <span class="opt">任意</span></span>
+      <textarea name="note" placeholder="アレルギー対応、余興の予定、予算のご相談など"></textarea></label>
+
+    <label class="agree"><input type="checkbox" id="agree"><span><a href="https://www.memolead.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>（新しいタブで開きます）に同意する</span></label>
+    <button type="submit" class="btn-submit" id="submitBtn">この内容で申し込む</button>
+    <p class="form-msg" id="formMsg"></p>
+  </form>
+
+  <section id="done"><h2>お申し込みを承りました</h2><p>ご入力のメールアドレスへ受付確認メールをお送りしました。<br>宴会予約担当より改めてご連絡いたします。<br>お急ぎの場合は <a href="tel:0957223360">0957-22-3360</a>（9:00〜18:00）まで。</p></section>
+</div>
+
+<footer>ホテルフラッグス諫早　〒854-0032 長崎県諫早市金谷町8-7　TEL <a href="tel:0957223360">0957-22-3360</a></footer>
+
+<div class="fs-ctrl" role="group" aria-label="文字サイズ変更">
+  <span class="fs-label">文字サイズ</span>
+  <button type="button" class="s active" data-fs="0">標準</button>
+  <button type="button" class="m" data-fs="1">大</button>
+  <button type="button" class="l" data-fs="2">特大</button>
+</div>
+
+<script>
+const CONFIG = {
+  ENDPOINT: "https://memolead-hfi-daiko.mk-cbe.workers.dev/submit",
+  FORM_NAME: "ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム",
+  MIN_PEOPLE: 20,
+  /* 開催希望日：今日から何日後以降を選べるようにするか（1=明日以降） */
+  MIN_DAYS_AHEAD: 1,
+  /* ★プラン・料金（チラシ準拠／お一人様・税込）。料金改定時はここだけ差し替え */
+  PLANS: [
+    { id: "light", name: "ライトサポート",
+      prices: { buffet: 6600, takumori: 7700, kaiseki: 8800 } },
+    { id: "standard", name: "スタンダードサポート",
+      prices: { buffet: 7600, takumori: 8700, kaiseki: 9800 } },
+    { id: "premium", name: "プレミアムサポート",
+      prices: { buffet: 8600, takumori: 9700, kaiseki: 10800 } }
+  ],
+  COURSES: [
+    { id: "buffet", name: "ビュッフェプラン" },
+    { id: "takumori", name: "卓盛りコース" },
+    { id: "kaiseki", name: "会席コース" }
+  ],
+  CONSULT: "相談して決めたい",
+  SCENES: ["忘年会・新年会", "歓送迎会", "同窓会", "周年行事・表彰式", "各種団体の懇親会", "祝賀会", "謝恩会", "その他"],
+  /* 開始希望時間の選択肢（30分刻み） */
+  TIME_FROM: "11:00", TIME_TO: "20:00"
+};
+
+/* 文字サイズ変更 */
+document.querySelectorAll('.fs-ctrl button').forEach(btn=>btn.addEventListener("click",()=>{
+  const lv=+btn.dataset.fs; document.body.classList.remove("fs-1","fs-2");
+  if(lv===1)document.body.classList.add("fs-1"); else if(lv===2)document.body.classList.add("fs-2");
+  document.querySelectorAll('.fs-ctrl button').forEach(b=>b.classList.toggle("active",b===btn));
+}));
+
+const yen=n=>n.toLocaleString("ja-JP");
+const WD=["日","月","火","水","木","金","土"];
+const $=id=>document.getElementById(id);
+
+/* 概要の料金表：CONFIG.PLANS から生成（料金の記載をHTMLに重複させないため） */
+$("priceTable").innerHTML=CONFIG.PLANS.map(p=>`<tr><th>${p.name}</th><td>${CONFIG.COURSES.map(c=>yen(p.prices[c.id])).join(" / ")}円</td></tr>`).join("")
+  +`<tr><th colspan="2" style="font-size:11.5px;color:#6b6b6b">左から ${CONFIG.COURSES.map(c=>c.name).join("／")}</th></tr>`;
+
+/* プラン選択肢：3プランは3列、「相談して決めたい」はその下に全幅で置く */
+$("plans").innerHTML=`<div class="opts c3">${CONFIG.PLANS.map(p=>`<label class="opt-item v"><input type="radio" name="plan" value="${p.name}" data-id="${p.id}"><span class="t">${p.name.replace("サポート","<br>サポート")}</span></label>`).join("")}</div>`
+  +`<label class="opt-item"><input type="radio" name="plan" value="${CONFIG.CONSULT}"><span class="t">${CONFIG.CONSULT}</span></label>`;
+
+/* 料理の選択肢：料金は選択中のプランに合わせて書き換える。選択状態は保持する */
+function renderCourses(){
+  const checked=document.querySelector('input[name=course]:checked');
+  const keep=checked?checked.value:"";
+  const plan=currentPlan();
+  $("courses").innerHTML=`<div class="opts c3">${CONFIG.COURSES.map(c=>{
+    const price=plan?`<b>${yen(plan.prices[c.id])}</b>円`:`<b>${yen(Math.min(...CONFIG.PLANS.map(p=>p.prices[c.id])))}</b>円〜`;
+    return `<label class="opt-item v"><input type="radio" name="course" value="${c.name}" data-id="${c.id}"${keep===c.name?" checked":""}><span class="t">${c.name.replace(/(プラン|コース)$/,"<br>$1")}</span><span class="p">${price}</span></label>`;
+  }).join("")}</div>`+`<label class="opt-item"><input type="radio" name="course" value="${CONFIG.CONSULT}"${keep===CONFIG.CONSULT?" checked":""}><span class="t">${CONFIG.CONSULT}</span></label>`;
+  $("courses").querySelectorAll('input[name=course]').forEach(r=>r.addEventListener("change",updateEstimate));
+}
+function currentPlan(){
+  const r=document.querySelector('input[name=plan]:checked');
+  return r&&r.dataset.id?CONFIG.PLANS.find(p=>p.id===r.dataset.id):null;
+}
+function currentCourse(){
+  const r=document.querySelector('input[name=course]:checked');
+  return r&&r.dataset.id?CONFIG.COURSES.find(c=>c.id===r.dataset.id):null;
+}
+document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener("change",()=>{renderCourses();updateEstimate();}));
+renderCourses();
+
+/* ラジオ型の選択肢を生成し、「その他」選択時のみ入力欄を出す */
+function renderChoices(boxId,name,list,otherBoxId){
+  $(boxId).innerHTML=list.map(v=>`<label class="opt-item"><input type="radio" name="${name}" value="${v}"><span class="t">${v}</span></label>`).join("");
+  $(boxId).querySelectorAll(`input[name=${name}]`).forEach(r=>r.addEventListener("change",()=>{$(otherBoxId).hidden=r.value!=="その他";}));
+}
+renderChoices("scenes","scene",CONFIG.SCENES,"sceneOtherBox");
+
+/* 開催希望日：過去日・直近日を選べないよう min を設定 */
+(function setDateMin(){
+  const d=new Date(); d.setDate(d.getDate()+CONFIG.MIN_DAYS_AHEAD);
+  const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  $("date1").min=iso; $("date2").min=iso;
+})();
+const dateLabel=v=>{ if(!v)return ""; const d=new Date(v+"T00:00:00"); return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）`; };
+
+/* 開始希望時間（30分刻み＋未定） */
+(function renderTimes(){
+  const sel=$("startTime"), toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m;};
+  for(let m=toMin(CONFIG.TIME_FROM);m<=toMin(CONFIG.TIME_TO);m+=30){
+    const o=document.createElement("option"); o.value=o.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}〜`; sel.appendChild(o);
+  }
+  const u=document.createElement("option"); u.value=u.textContent="未定・相談したい"; sel.appendChild(u);
+})();
+
+/* 料金の目安：プラン×料理が確定したら表示。人数が20名以上なら合計も出す */
+function updateEstimate(){
+  const p=currentPlan(), c=currentCourse(), n=parseInt($("people").value,10);
+  const box=$("estimate"), val=$("estimateVal");
+  if(!p||!c){box.hidden=true;return null;}
+  const unit=p.prices[c.id];
+  box.hidden=false;
+  if(n>=CONFIG.MIN_PEOPLE){ val.innerHTML=`${p.name}・${c.name}<br>お一人様 ${yen(unit)}円 × ${n}名様 ＝ <b>${yen(unit*n)}</b>円（税込）`; return {unit,total:unit*n}; }
+  val.innerHTML=`${p.name}・${c.name}<br>お一人様 <b>${yen(unit)}</b>円（税込）`;
+  return {unit,total:null};
+}
+$("people").addEventListener("input",updateEstimate);
+
+/* 送信 */
+const form=$("theForm"), msg=$("formMsg"), submitBtn=$("submitBtn");
+function setMsg(t,cls){msg.textContent=t;msg.className="form-msg"+(cls?" "+cls:""); if(cls==="err"){msg.style.animation="none";void msg.offsetWidth;msg.style.animation="";msg.scrollIntoView({behavior:"smooth",block:"center"});}}
+form.addEventListener("submit",async e=>{
+  e.preventDefault(); setMsg("","");
+  const fd=new FormData(form), g=k=>(fd.get(k)||"").toString().trim();
+  const people=parseInt(g("people"),10);
+  const est=updateEstimate();
+  const withOther=(k,ok)=>g(k)==="その他"&&g(ok)?`その他（${g(ok)}）`:g(k);
+  const d={plan:g("plan"),course:g("course"),
+    unitPrice:est?`お一人様 ${yen(est.unit)}円（税込）`:"",
+    people:people?`${people}名`:"",
+    estimate:est&&est.total?`${yen(est.total)}円（税込・目安）`:"",
+    scene:withOther("scene","sceneOther"),
+    date1:dateLabel(g("date1")),date2:dateLabel(g("date2")),startTime:g("startTime"),
+    org:g("org"),name:g("name"),tel:g("tel"),email:g("email"),
+    note:g("note"),
+    formName:CONFIG.FORM_NAME,source:location.href};
+  if(!d.plan){setMsg("サポートプランをお選びください。","err");return;}
+  if(!d.course){setMsg("お料理をお選びください。","err");return;}
+  if(!people){setMsg("人数をご入力ください。","err");return;}
+  if(people<CONFIG.MIN_PEOPLE){setMsg(`本プランは${CONFIG.MIN_PEOPLE}名様以上からのご利用です。少人数のご宴会はお電話でご相談ください。`,"err");return;}
+  if(!d.scene){setMsg("ご利用シーンをお選びください。","err");return;}
+  if(!d.date1){setMsg("開催希望日（第1希望）をお選びください。","err");return;}
+  if(g("date1")<$("date1").min){setMsg("開催希望日は明日以降の日付をお選びください。","err");return;}
+  if(!d.name||!d.tel||!d.email){setMsg("お名前・メールアドレス・電話番号をご入力ください。","err");return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){setMsg("メールアドレスの形式をご確認ください。","err");return;}
+  if(!$("agree").checked){setMsg("プライバシーポリシーへの同意にチェックを入れてください。","err");return;}
+  submitBtn.disabled=true;submitBtn.textContent="送信中…";
+  try{
+    const r=await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+    if(!r.ok)throw new Error("status "+r.status);
+    /* GTM計測：GA4 generate_lead／広告CVのトリガー用。value は目安金額（人数未入力時は0） */
+    (window.dataLayer=window.dataLayer||[]).push({event:"hfi_daiko_submit",form_name:CONFIG.FORM_NAME,plan:d.plan,course:d.course,people:people,value:est&&est.total?est.total:0,currency:"JPY"});
+    form.style.display="none";$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth"});
+  }catch(_){setMsg("送信に失敗しました。時間をおいて再度お試しいただくか、お電話（0957-22-3360）でお申し込みください。","err");submitBtn.disabled=false;submitBtn.textContent="この内容で申し込む";}
+});
+</script>
+</body>
+</html>
