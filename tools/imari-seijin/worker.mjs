@@ -1,15 +1,16 @@
-// @version v20261204-0003 | 2026-12-04 | imari-seijin | Brevo mail handler
-export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakaiasa@memolead.com','nishikawamino@memolead.com','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
+// @version v20261204-0004 | 2026-12-04 | imari-seijin | Brevo mail handler
+export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakaiasa@memolead.com','nishikawamino@memolead.com','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},times:['10:00','12:00','14:00','16:00'],membership:{yes:'会員である',no:'会員ではない'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function validate(d,now=Date.now()){
  if(!d||typeof d!=='object'||Array.isArray(d))return null;
- const out={};for(const[k,max]of Object.entries({name:60,kana:60,tel:20,email:254,note:2000,venue:20,date:10,time:5,requestId:36})){if(typeof d[k]!=='string'&&k!=='note')return null;out[k]=String(d[k]||'').trim();if(out[k].length>max)return null}
+ const out={};for(const[k,max]of Object.entries({name:60,kana:60,tel:20,email:254,note:2000,venue:20,date:10,time:5,membership:3,requestId:36})){if(typeof d[k]!=='string'&&k!=='note')return null;out[k]=String(d[k]||'').trim();if(out[k].length>max)return null}
  if(!out.name||!out.kana||/[\r\n]/.test(out.name+out.kana))return null;
  out.tel=out.tel.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s()（）ー−－-]/g,'');
  if(!/^0\d{9,10}$/.test(out.tel)||! /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(out.email))return null;
  const dates=Object.hasOwn(CONFIG.schedule,out.venue)?CONFIG.schedule[out.venue]:[];
  const today=new Date(now+9*3600000).toISOString().slice(0,10);
- if(!dates.includes(out.date)||out.date<today||!/^(?:1[0-5]:(?:00|30)|16:00)$/.test(out.time))return null;
+ if(!dates.includes(out.date)||out.date<today||!CONFIG.times.includes(out.time))return null;
+ if(!Object.hasOwn(CONFIG.membership,out.membership))return null;
  if(d.consent!==true||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(out.requestId))return null;
  if(!Number.isFinite(d.startedAt)||now-d.startedAt<2500||d.startedAt>now)return null;
  return out;
@@ -31,7 +32,7 @@ export default{async fetch(request,env){
  const v=validate(d);if(!v)return json({ok:false,error:'invalid'},400);
  if(env.SUBMISSIONS){const result=await env.SUBMISSIONS.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});if(!result.success)return json({ok:false,error:'rate_limit'},429)}
  const date=new Date(v.date+'T00:00:00Z');const dateText=`${date.getUTCFullYear()}年${date.getUTCMonth()+1}月${date.getUTCDate()}日（${'日月火水木金土'[date.getUTCDay()]}）`;
- const rows=[['来館希望会場',CONFIG.venues[v.venue]],['来館希望日',dateText],['来館希望時間',v.time],['氏名',v.name],['ふりがな',v.kana],['電話番号',v.tel],['メールアドレス',v.email],['ご相談内容',v.note||'なし']];
+ const rows=[['来館希望会場',CONFIG.venues[v.venue]],['来館希望日',dateText],['来館希望時間',v.time],['氏名',v.name],['ふりがな',v.kana],['電話番号',v.tel],['メールアドレス',v.email],['メモリード互助会の会員の有無',CONFIG.membership[v.membership]],['ご相談内容',v.note||'なし']];
  const text=rows.map(([k,val])=>`【${k}】\n${val}`).join('\n\n');
  const html=t=>`<div style="font-family:sans-serif;line-height:1.8">${esc(t).replace(/\n/g,'<br>')}<br><br>送信元フォーム：<a href="${CONFIG.url}">成人式衣裳展示会 来館お申し込み</a></div>`;
  const sandbox=env.SANDBOX==='true';

@@ -30,12 +30,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 	<div id="content">
-		<!-- <span class="view_timer" data-start-date="2025/12/10 11:00"><p class="end-msg">ご好評につき、おせちは完売いたしました。</p></span>
+		<!-- ▼完売表記(2026/12/07〜) -->
+		<span class="view_timer"><p class="end-msg">ご好評につき、完売いたしました。</p></span>
+		<!-- ▲完売表記 -->
 		<div class="top_con wow fadeIn">
-			<picture> -->
-				<!--source src="./_assets/img/#.webp" type="image/webp"/>-->
 				<img src="./_assets/img/rcn_osechi2026.jpg" width="100%" height="auto" alt="ロイヤルチェスター長崎 ホテル&リトリートのプレミアムおせち">
-				<img src="./_assets/img/rcn_osechi2026-02.jpg" width="100%" height="auto" alt="ロイヤルチェスター長崎 ホテル&リトリートのプレミアムおせち">
+				<!-- ▼完売のため申込書にグレー＋完売表記を重ねる(再開時は soldout-wrap の div と soldout-cover の div を削除) -->
+				<div class="soldout-wrap" style="position:relative;">
+					<img src="./_assets/img/rcn_osechi2026-02.jpg" width="100%" height="auto" alt="ロイヤルチェスター長崎 ホテル&リトリートのおせち料理 お申し込書" style="display:block;">
+					<div class="soldout-cover" style="position:absolute;inset:0;background:rgba(60,60,60,0.6);display:flex;align-items:center;justify-content:center;">
+						<p style="margin:0;padding:0.6em 1.6em;background:#fff;border:2px solid #c00;color:#c00;font-size:clamp(14px,3vw,26px);font-weight:bold;letter-spacing:0.1em;text-align:center;line-height:1.6;">ご好評につき、<br>完売致しました</p>
+					</div>
+				</div>
+				<!-- ▲完売表記 -->
 		</div>
 		
 		
@@ -78,6 +85,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			  </div>
 		  </div>
 		
+		<!-- ▼おせち申込フォーム(完売のため2026/12/07 非表示)
+			 再開時はこの行と「▲おせち申込フォーム」の行を削除してください
 		<div class="form-area view_timer" data-end-date="">
 			<form action="https://business.form-mailer.jp/fm/service/Forms/complete" method="post" name="form1" ENCTYPE="multipart/form-data" accept-charset="UTF-8">
 			  <input type="hidden" name="key" value="b7861368308176">
@@ -95,7 +104,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				</select>
 			  </p>
 			  </span>
-			  <!-- dropdown -->
 			  <span class="formItem">
 				<p class="itemText">
 				個数<span class="hissu">必須</span>
@@ -124,7 +132,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 					※お料理内容は、一部変更になる場合がございます。予めご了承ください。<br>※当ホテルは国産米を使用しております。<br>※配達料2,000円(税込)配達エリアは<br><span class="und-msg">長崎市内、長与町、時津町、諫早市、大村市まで</span>とさせていただきます。</span>
 			  </p>
 			  </span>
-			  <!-- dropdown -->
 			  <span class="formItem">
 			  <p class="itemText">
 				受け取り方法<span class="hissu">必須</span>
@@ -138,22 +145,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				</select>
 			  </p>
 			  </span>
-			  <!-- text -->
 			  <span class="formItem">
 				<p class="itemText">
 				合計金額
 			  </p>
 			  <p class="itemContent">
-				<!-- 送信用（カンマ付き） -->
 				<input name="field_5231284" type="hidden" value="">
-				<!-- 送信用（hidden） -->
 				<input name="field_5225657" type="hidden" value="">
-				<!-- 表示用（readonly） -->
 				<input name="field_5225657_display" type="text" value="" size="6" readonly style="width:70px;background: #ddd;border: none;">
 				円
 			  </p>
 			  </span>
-			  <!-- name -->
 			  <span class="formItem">
 				<p class="itemText">
 				名前<span class="hissu">必須</span>
@@ -163,7 +165,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				名 <input name="field_5224304_mei" type="text" placeholder="名">
 			  </p>
 			  </span>
-			  <!-- text -->
 			  <span class="formItem" style="margin: 10px auto;">
 			  <p class="itemText">
 				郵便番号<span class="hissu">必須</span><br>
@@ -183,7 +184,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				<input name="field_5227164" type="text" value="" size="30">
 			  </p>
 			  </span>
-			  <!-- text -->
 			  <span class="formItem">
 				<p class="itemText">
 				市区町村<span class="hissu">必須</span>
@@ -192,7 +192,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				<input name="field_5227165" type="text" value="" size="30">
 			  </p>
 			  </span>
-			  <!-- text -->
 			  <span class="formItem">
 			  <p class="itemText">
 				番地<span class="hissu">必須</span>
@@ -201,7 +200,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				<input name="field_5227166" type="text" value="" size="30">
 			  </p>
 			  </span>
-			  <!-- text -->
 			  <span class="formItem">
 				<p class="itemText">
 				マンション<br class="pc">ビル名など
@@ -210,17 +208,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				<input name="field_5227178" type="text" value="" size="30">
 			  </p>
 			  </span>
-			  <!-- email -->
 			  <span class="formItem">
 				<p class="itemText">
 				メールアドレス<span class="hissu">必須</span><br>
 				<span class="attention">※半角英数でご入力ください</span>
-			    </p>
-			    <p class="itemContent">
+				</p>
+				<p class="itemContent">
 					<input name="field_5224307" type="text" size="30" placeholder="info@example.com">
-			    </p>
+				</p>
 			  </span>
-			  <!-- phone -->
 			  <span class="formItem">
 			  <p class="itemText">
 				電話番号<span class="hissu">必須</span><br>
@@ -230,7 +226,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				<input name="field_5224306" type="text" placeholder="090-0000-0000">
 			  </p>
 			  </span>
-			  <!-- textarea -->
 			  <span class="formItem">
 				<p class="itemText">
 				その他、ご質問・ご要望など
@@ -243,6 +238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			  <input type="hidden" name="code" value="utf8">
 			</form>
 		  </div>
+		▲おせち申込フォーム -->
 		<div id="contact" class="">
 			<div class="inner">
 				<div class="container">
