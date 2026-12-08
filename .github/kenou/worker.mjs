@@ -1,7 +1,7 @@
-// @version v0007 | 2026-11-06 | メモリード県央イベント申込
+// @version v0008 | 2026-12-08 | メモリード県央イベント申込
 const ORIGIN='https://memolead-lp-665477084949.asia-northeast1.run.app';
 const FORM_URL=ORIGIN+'/public/_form/sougi/kenou.html';
-const EVENTS={'2026-11-13':'ききつメモリードホール','2026-11-19':'諫早メモリードホール','2026-11-25':'メモリードホール片町','2026-11-26':'メモリードホール片町','2026-11-27':'メモリードホール片町','2026-11-28':'メモリードホール片町','2026-11-29':'メモリードホール片町'};
+const EVENTS={'2026-12-12':'新大村メモリードホール','2026-12-15':'メモリードホール片町','2026-12-16':'メモリードホール片町','2026-12-18':'ききつメモリードホール'};
 const TIMES=['1部 10:00','2部 12:30','3部 15:00'];
 export function validate(d){
  if(!d||typeof d!=='object'||Array.isArray(d))return false;
@@ -29,7 +29,7 @@ export default {async fetch(request,env){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
  if(origin===ORIGIN)headers['Access-Control-Allow-Origin']=origin;
  const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers});
- if(url.pathname==='/health'&&request.method==='GET')return reply(200,{ok:true,version:'v0007'});
+ if(url.pathname==='/health'&&request.method==='GET')return reply(200,{ok:true,version:'v0008'});
  if(origin!==ORIGIN)return reply(403,{error:'origin'});
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600'}});
  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
