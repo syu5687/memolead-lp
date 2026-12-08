@@ -1,0 +1,9 @@
+name = "memolead-imari-seminar"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[ratelimits]]
+name = "SUBMISSIONS"
+namespace_id = "12082026"
+simple = { limit = 5, period = 60 }
