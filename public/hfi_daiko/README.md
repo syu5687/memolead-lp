@@ -1,6 +1,6 @@
 # ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム
 
-- @version v0008 | 2026-12-07（概算を非表示・通知メールの件名／本文を変更・会場表記を削除し署名に統一・郵便番号を854-0004に修正）
+- @version v0009 | 2026-12-09（文字サイズ変更ボタンを削除）
 - 配置先：`/public/hfi_daiko/`
 - 公開URL（push後）：https://memolead-lp-665477084949.asia-northeast1.run.app/public/hfi_daiko/
 - 構成：Cloud Run（フォーム設置）＋ Cloudflare Worker `memolead-hfi-daiko` ＋ Brevo（担当者通知＋自動返信）
@@ -10,7 +10,7 @@
 ## ファイル
 | ファイル | 内容 |
 |---|---|
-| index.html | フォーム本体（noindex・GTM-KG9CZ8Q4） |
+| index.html | フォーム本体（noindex・GTM-KG9CZ8Q4・文字サイズ切替なし） |
 | _assets/img/flyer.jpg | チラシ画像（フォーム最上部に表示。差し替え時は同名で上書き） |
 | _assets/css/form.css | フォームのCSS（変更したら index.html の `?v=` を上げてキャッシュ更新） |
 | worker.js | Brevo送信Worker（担当者通知・自動返信・毎日の稼働確認メール） |
@@ -44,7 +44,7 @@ npx wrangler deploy
 npx wrangler secret put BREVO_API_KEY   # 既存フォームと同じキー
 ```
 - deploy 後に表示される URL が `https://memolead-hfi-daiko.mk-cbe.workers.dev` と一致するか確認。違う場合は index.html の `CONFIG.ENDPOINT` を書き換える。
-- 通知先 `CONFIG.TO`（★現在テスト用に mk@emanet.jp のみ）。本番化の際にホテル側アドレスを追加して `npx wrangler deploy`。
+- 通知先 `CONFIG.TO`：kazu.hasegawa@memolead.co.jp／BCC：emaweb@emanet.jp。稼働確認メール `MONITOR_TO`：matsufuji@emanet.jp（毎朝9:00）。変更したら `npx wrangler deploy`。
 
 ## 計測
 送信成功時に `dataLayer.push({event:"hfi_daiko_submit", form_name, plan, course, people, value, currency:"JPY"})`。

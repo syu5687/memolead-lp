@@ -1,5 +1,5 @@
 /**
- * @version v0004 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム送信Worker | Cloudflare Workers
+ * @version v0005 | 2026-12-09 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム送信Worker | Cloudflare Workers
  *
  * フォーム(HTML)からのJSONを受け取り、Brevoで
  *   ①担当者へ通知 ②申込者へ受付確認(自動返信) ③任意でコンタクト登録。
@@ -13,7 +13,7 @@
 var CONFIG = {
   // 管理者への通知先（★テスト中は社内アドレスのみ。本番化の際にホテル側アドレスを追加して再デプロイ）
   TO: [
-    "matsufuji@emanet.jp"
+    "kazu.hasegawa@memolead.co.jp"
   ],
   CC: [],                                 // CC（複数可）
   BCC: ['emaweb@emanet.jp'],                                // BCC（複数可）

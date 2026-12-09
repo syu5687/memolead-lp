@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- @version v0008 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム | /public/hfi_daiko/ -->
+<!-- @version v0009 | 2026-12-09 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム | /public/hfi_daiko/ -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="v0008">
+<meta name="version" content="v0009">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -12,7 +12,7 @@
 <title>幹事おまかせサポートプラン お申し込みフォーム｜ホテルフラッグス諫早</title>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KG9CZ8Q4');</script>
-<link rel="stylesheet" href="_assets/css/form.css?v=v0007">
+<link rel="stylesheet" href="_assets/css/form.css?v=v0009">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9CZ8Q4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -107,13 +107,6 @@
 
 <footer>ホテルフラッグス諫早　〒854-0004 長崎県諫早市金谷町8-7　TEL <a href="tel:0957223360">0957-22-3360</a></footer>
 
-<div class="fs-ctrl" role="group" aria-label="文字サイズ変更">
-  <span class="fs-label">文字サイズ</span>
-  <button type="button" class="s active" data-fs="0">標準</button>
-  <button type="button" class="m" data-fs="1">大</button>
-  <button type="button" class="l" data-fs="2">特大</button>
-</div>
-
 <script>
 const CONFIG = {
   ENDPOINT: "https://memolead-hfi-daiko.mk-cbe.workers.dev/submit",
@@ -142,13 +135,6 @@ const CONFIG = {
   /* 開始希望時間の選択肢（30分刻み） */
   TIME_FROM: "11:00", TIME_TO: "20:00"
 };
-
-/* 文字サイズ変更 */
-document.querySelectorAll('.fs-ctrl button').forEach(btn=>btn.addEventListener("click",()=>{
-  const lv=+btn.dataset.fs; document.body.classList.remove("fs-1","fs-2");
-  if(lv===1)document.body.classList.add("fs-1"); else if(lv===2)document.body.classList.add("fs-2");
-  document.querySelectorAll('.fs-ctrl button').forEach(b=>b.classList.toggle("active",b===btn));
-}));
 
 const yen=n=>n.toLocaleString("ja-JP");
 const WD=["日","月","火","水","木","金","土"];
