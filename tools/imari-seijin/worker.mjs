@@ -1,5 +1,5 @@
-// @version v20261210-0001 | 2026-12-10 | imari-seijin | Brevo mail handler
-export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakaiasa@memolead.co.jp','nishikawamino@memolead.com','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},times:['10:00','12:00','14:00','16:00'],membership:{yes:'会員である',no:'会員ではない'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
+// @version v20261210-0002 | 2026-12-10 | imari-seijin | Brevo mail handler
+export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakaiasa@memolead.co.jp','nishikawamino@memolead.co.jp','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},times:['10:00','12:00','14:00','16:00'],membership:{yes:'会員である',no:'会員ではない'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function validate(d,now=Date.now()){
  if(!d||typeof d!=='object'||Array.isArray(d))return null;

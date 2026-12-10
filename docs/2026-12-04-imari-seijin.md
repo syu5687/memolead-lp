@@ -56,3 +56,6 @@
 
 ## 通知先メール修正（2026-12-10）
 担当者通知のsakaiasa@memolead.comをsakaiasa@memolead.co.jpへ修正。その他5宛先と申込者自動返信は維持。Worker v20261210-0001。
+
+## 通知先メール修正（2026-12-10 / 2件目）
+nishikawamino@memolead.comをnishikawamino@memolead.co.jpへ修正。その他5宛先と自動返信は維持。Worker v20261210-0002。
