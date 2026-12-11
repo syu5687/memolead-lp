@@ -189,8 +189,8 @@
   .fs-ctrl button.s{font-size:12px} .fs-ctrl button.m{font-size:14px} .fs-ctrl button.l{font-size:16px}
   .fs-ctrl button:hover{border-color:var(--accent-2)}
   .fs-ctrl button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-  body.fs-1 header.hero, body.fs-1 main, body.fs-1 footer{zoom:1.12}
-  body.fs-2 header.hero, body.fs-2 main, body.fs-2 footer{zoom:1.25}
+  body.fs-1 :is(header.hero, main, footer, .catalog-wrap){zoom:1.12}
+  body.fs-2 :is(header.hero, main, footer, .catalog-wrap){zoom:1.25}
   @media(max-width:560px){ .fs-ctrl{right:10px;bottom:10px;padding:5px;border-radius:12px}.fs-ctrl .fs-toggle{padding:7px 8px;font-size:11px}.fs-options{gap:4px}.fs-ctrl button{padding:6px 9px} }
   .sold-out-notice {
     margin-block: 24px;
@@ -376,7 +376,7 @@
 
 
 <script defer src="./_assets/master.js?v=soldout-20261211"></script>
-<script defer src="./_assets/catalog.js?v=soldout-20261122"></script>
+<script defer src="./_assets/catalog.js?v=soldout-20261211"></script>
 
 </body>
 </html>

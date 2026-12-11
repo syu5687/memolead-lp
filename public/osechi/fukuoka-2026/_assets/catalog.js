@@ -152,6 +152,28 @@ const PRODUCT_INFO = {
 };
 const catalogProducts=Object.entries(FACILITIES).flatMap(([facilityId,f])=>f.categories.flatMap(c=>c.items.map(it=>({...it,facilityId,facility:f.name,category:c.key,dates:c.dates,pickup:c.pickup,delivery:!!c.delivery,...PRODUCT_INFO[it.no]})))).sort((a,b)=>a.no-b.no);
 const productGrid=document.getElementById('product-grid');
+
+const fontSizeControl = document.querySelector('.fs-ctrl');
+const fontSizeToggle = fontSizeControl?.querySelector('.fs-toggle');
+const fontSizeOptions = document.getElementById('fsOptions');
+
+function setFontSizeOptionsOpen(open) {
+  fontSizeControl.classList.toggle('open', open);
+  fontSizeToggle.setAttribute('aria-expanded', String(open));
+  fontSizeOptions.hidden = !open;
+}
+
+if (fontSizeToggle && fontSizeOptions) {
+  fontSizeToggle.addEventListener('click', () => setFontSizeOptionsOpen(fontSizeOptions.hidden));
+  const buttons = fontSizeOptions.querySelectorAll('[data-fs]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    document.body.classList.toggle('fs-1', button.dataset.fs === '1');
+    document.body.classList.toggle('fs-2', button.dataset.fs === '2');
+    buttons.forEach(option => option.classList.toggle('active', option === button));
+    setFontSizeOptionsOpen(false);
+    fontSizeToggle.focus();
+  }));
+}
 catalogProducts.forEach(p=>{
   const article=document.createElement('article');
   article.className='product-card'+(p.soldOut?' is-sold-out':''); article.dataset.category=p.category; article.dataset.product=p.no;
