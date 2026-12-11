@@ -1,58 +1,197 @@
 <!DOCTYPE html>
-<html>
+<!-- @version v0002 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
+<html lang="ja">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="version" content="v0002">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>恵方巻きオードブルご予約｜ガーデンテラス長崎ホテル&amp;リゾート</title>
+<meta property="og:title" content="恵方巻きオードブルご予約｜ガーデンテラス長崎ホテル&amp;リゾート">
+<meta property="og:description" content="ガーデンテラス長崎ホテル&amp;リゾートの恵方巻きオードブル ご予約フォーム">
+<meta property="og:image" content="https://www.gt-nagasaki.jp/wp-content/uploads/2026/01/ogp.png">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KG9CZ8Q4');</script>
-<!-- End Google Tag Manager -->
-
-	<meta name="viewport" content="width=device-width">
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<title>恵方巻きオードブルご予約｜ガーデンテラス長崎ホテル&リゾート</title>
-	<meta property="og:image" content="https://www.gt-nagasaki.jp/wp-content/uploads/2026/01/ogp.png">
-	<meta property="og:title" content="2026年恵方巻きオードブルご予約｜ガーデンテラス長崎ホテル&リゾート"/>
-	<meta property="og:description" content="ガーデンテラス長崎ホテル&リゾートの恵方巻きオードブルのご予約はこちら"/>
-	<script type="text/javascript" src="https://memolead-lp-665477084949.asia-northeast1.run.app/public/osechi/rcn/_assets/js/jquery-3.7.1.min.js"></script>
-	<link rel="stylesheet" href="https://memolead-lp-665477084949.asia-northeast1.run.app/public/osechi/rcn/_assets/js/wow/css/libs/animate.css">
-	<script src="https://ajaxzip3.github.io/ajaxzip3.js" charset="UTF-8"></script>
-	<script src="https://business.form-mailer.jp/formfiles/js/embed.js"></script>
-</head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KG9CZ8Q4');</script>
 <style>
-	body{width: 100%;margin: 0;padding:0;}
-	.flyer{text-align: center;margin: 0;padding: 40px 0;}
-	.flyer img{text-align: center;max-width: 90%;}
+  :root{
+    --sumi:#1c1c1c; --ink:#2a2a2a; --ink-soft:#6a6a6a; --line:#d9d9d9; --field:#fafafa;
+    --shu:#b8321f; --maxw:600px;
+    --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Meiryo",sans-serif;line-height:1.8;-webkit-text-size-adjust:100%;font-feature-settings:"palt"}
+  a{color:inherit}
+  .hd{background:var(--sumi);color:#fff;text-align:center;padding:18px 16px}
+  .hd-brand{margin:0;font-family:var(--mincho);font-size:11px;letter-spacing:.28em;line-height:1.7}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .ttl{text-align:center;padding:44px 0 32px}
+  .ttl-en{margin:0 0 10px;font-family:var(--mincho);font-size:12px;letter-spacing:.4em;color:var(--shu);text-transform:uppercase}
+  .ttl h1{margin:0;font-family:var(--mincho);font-weight:600;font-size:clamp(26px,7vw,34px);letter-spacing:.08em;line-height:1.4;color:var(--sumi)}
+  .ttl-sub{margin:12px 0 0;font-size:13px;letter-spacing:.2em;color:var(--ink-soft)}
+  .ttl-sub::before,.ttl-sub::after{content:"";display:inline-block;width:24px;height:1px;background:var(--shu);vertical-align:middle;margin:0 12px}
+  .flyer{margin:0 0 40px}
+  .flyer-link{display:block;position:relative}
+  .flyer img{display:block;width:100%;height:auto}
+  .flyer figcaption{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:8px}
+  .soldout{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(32px,10vw,56px);font-weight:700;letter-spacing:.12em;line-height:1}
+  .flyer-link.is-soldout .soldout{display:flex}
+  .soldout-msg{margin:0 0 48px;padding:22px 16px;border-top:2px solid var(--sumi);border-bottom:1px solid var(--line);font-family:var(--mincho);font-size:15px;font-weight:600;text-align:center;color:var(--sumi)}
+  h2.sec{margin:0 0 6px;padding:0 0 12px;border-bottom:2px solid var(--sumi);font-family:var(--mincho);font-size:19px;font-weight:600;letter-spacing:.1em;color:var(--sumi)}
+  .legend{font-size:12px;color:var(--ink-soft);margin:10px 0 26px}
+  .legend .req{margin:0 2px 0 0}
+  .field{display:block;margin:0 0 26px}
+  .lb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:0 0 8px;color:var(--sumi)}
+  .req{font-size:11px;font-weight:700;color:var(--shu)}
+  .opt{font-size:11px;font-weight:400;color:var(--ink-soft)}
+  input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:2px;padding:12px 14px}
+  input::placeholder,textarea::placeholder{color:#a8a8a8}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sumi);background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  .hint{display:block;font-size:12px;color:var(--ink-soft);margin:6px 0 0}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty select{width:120px}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:34px 0 26px;padding:16px 0 0;border-top:1px solid var(--line)}
+  .agree input{margin-top:4px;width:17px;height:17px;accent-color:var(--sumi)}
+  .agree a{font-weight:700;text-decoration:underline}
+  .btn-submit{display:block;width:100%;margin:0 auto;font:inherit;font-size:16px;font-weight:700;letter-spacing:.2em;color:#fff;background:var(--shu);border:none;border-radius:2px;padding:17px;cursor:pointer;transition:background .2s}
+  .btn-submit:hover{background:#9a2818}
+  .btn-submit:disabled{background:#c9c9c9;cursor:default}
+  .form-msg{margin:14px 0 0;font-size:13.5px;text-align:center;min-height:1.2em}
+  .form-msg.err{color:var(--shu);font-weight:700;border:1px solid var(--shu);padding:12px 14px}
+  [hidden]{display:none!important}
+  #done{display:none;text-align:center;padding:24px 0 8px;border-top:2px solid var(--sumi)}
+  #done h2{margin:0 0 12px;font-family:var(--mincho);font-size:21px;font-weight:600;letter-spacing:.08em;color:var(--sumi)}
+  #done p{margin:0;font-size:14px;color:var(--ink-soft)}
+  #done .done-tel{margin:16px 0 0;color:var(--sumi);font-weight:700}
+  .ft{margin:64px 0 0;padding:28px 16px 36px;background:var(--sumi);color:#cfcfcf;text-align:center;font-size:12px;line-height:1.9}
+  .ft p{margin:0}
+  .ft-name{font-family:var(--mincho);color:#fff;font-size:13px;letter-spacing:.12em}
 </style>
+</head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9CZ8Q4"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9CZ8Q4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-	<div class="form" style="background-color: #f5f5f5;">
-	<p class="flyer wow fadeIn"><img src="https://www.gt-nagasaki.jp/wp-content/uploads/2026/01/eho.jpg" alt="2026年恵方巻"</p>
-	<!-- <div class="formmailer-embed" data-form-hash="f597d7db325072" data-form-host="business.form-mailer.jp"></div> -->
-</div>
+<header class="hd">
+  <p class="hd-brand">GARDEN TERRACE NAGASAKI</p>
+</header>
 
-<script src="https://memolead-lp-665477084949.asia-northeast1.run.app/public/osechi/rcn/_assets/js/wow/dist/wow.min.js"></script>
+<main class="wrap">
+  <div class="ttl">
+    <p class="ttl-en">Reservation</p>
+    <h1>恵方巻きオードブル</h1>
+    <p class="ttl-sub">ご予約フォーム</p>
+  </div>
+
+  <figure class="flyer">
+    <a href="https://www.gt-nagasaki.jp/wp-content/uploads/2026/01/eho.jpg" target="_blank" rel="noopener" class="flyer-link" id="flyerLink">
+      <img src="https://www.gt-nagasaki.jp/wp-content/uploads/2026/01/eho.jpg" alt="恵方巻きオードブルのチラシ">
+      <span class="soldout">sold out</span>
+    </a>
+    <figcaption>画像をタップすると拡大して見られます</figcaption>
+  </figure>
+
+  <p class="soldout-msg" id="soldoutMsg" hidden>ご好評につき、<br>ご予約の受付を終了いたしました。<br>たくさんのお申し込み<br>ありがとうございました。</p>
+
+  <p class="soldout-msg" id="prepMsg" hidden>ただいまご予約受付の準備中です。<br>受付開始まで今しばらくお待ちください。</p>
+
+  <form id="theForm" novalidate>
+    <h2 class="sec">ご予約内容</h2>
+    <p class="legend"><span class="req">必須</span>の項目は必ずご入力ください。</p>
+
+    <label class="field"><span class="lb">お名前<span class="req">必須</span></span>
+      <input type="text" name="name" autocomplete="name" placeholder="例）長崎 太郎"></label>
+
+    <label class="field"><span class="lb">フリガナ<span class="req">必須</span></span>
+      <input type="text" name="kana" placeholder="例）ナガサキ タロウ"></label>
+
+    <label class="field"><span class="lb">メールアドレス<span class="req">必須</span></span>
+      <input type="email" name="email" autocomplete="email" placeholder="例）name@example.com">
+      <span class="hint">ご予約確認メールをお送りします。</span></label>
+
+    <label class="field"><span class="lb">電話番号<span class="req">必須</span></span>
+      <input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678">
+      <span class="hint">後ほど担当者より確認のお電話をいたします。</span></label>
+
+    <label class="field"><span class="lb">恵方巻きオードブル<span class="req">必須</span></span>
+      <span class="qty"><select name="boxes" id="boxes"><option value="">選択</option></select><span>箱</span></span></label>
+
+    <label class="field"><span class="lb">備考<span class="opt">任意</span></span>
+      <textarea name="note" placeholder="受け取りのご希望など"></textarea></label>
+
+    <label class="agree"><input type="checkbox" id="agree"><span><a href="https://www.memolead.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>（新しいタブで開きます）に同意する</span></label>
+    <button type="submit" class="btn-submit" id="submitBtn">この内容で予約する</button>
+    <p class="form-msg" id="formMsg"></p>
+  </form>
+
+  <section id="done"><h2>ご予約を承りました</h2><p>ご入力のメールアドレスへ確認メールをお送りしました。<br>後ほど担当者よりお電話にてご連絡いたします。</p><p class="done-tel">お問い合わせ <a href="tel:0570014173">0570-014-173</a></p></section>
+</main>
+
+<footer class="ft">
+  <p class="ft-name">ガーデンテラス長崎ホテル&amp;リゾート</p>
+  <p>TEL <a href="tel:0570014173">0570-014-173</a></p>
+</footer>
+
 <script>
-	wow = new WOW(
-	  {
-		animateClass: 'animated',
-		offset:       100,
-		callback:     function(box) {
-		  console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
-		}
-	  }
-	);
-	wow.init();
-	document.getElementById('moar').onclick = function() {
-	  var section = document.createElement('section');
-	  section.className = 'section--purple wow fadeInDown';
-	  this.parentNode.insertBefore(section, this);
-	};
-  </script>
+const CONFIG = {
+  ENDPOINT: "https://memolead-gtn-ehou.mk-cbe.workers.dev/submit",
+  FORM_NAME: "ガーデンテラス長崎 恵方巻きオードブル 予約フォーム",
+  /* ★受付開始。false=準備中（フォームは表示するが送信できない）／true=受付中 */
+  OPEN: false,
+  /* ★売り切れ表示。true=チラシに「sold out」を重ね、フォームを閉じる／false=通常受付 */
+  SOLD_OUT: false,
+  /* 箱数の選択肢の上限（1〜この数まで） */
+  MAX_BOXES: 10,
+  TEL: "0570-014-173"
+};
+
+const $=id=>document.getElementById(id);
+const form=$("theForm"), msg=$("formMsg"), submitBtn=$("submitBtn");
+
+/* 売り切れ時：チラシに黒ベタ＋文字を重ね、予約できないようフォームごと隠す */
+if(CONFIG.SOLD_OUT){
+  $("flyerLink").classList.add("is-soldout");
+  form.hidden=true;
+  $("soldoutMsg").hidden=false;
+}
+/* 準備中：見た目の確認はできるよう、フォームは出したまま送信ボタンだけ止める */
+else if(!CONFIG.OPEN){
+  $("prepMsg").hidden=false;
+  submitBtn.disabled=true;
+  submitBtn.textContent="ただいま準備中です";
+}
+
+/* 箱数の選択肢（1〜MAX_BOXES）を生成。上限を変えるときは CONFIG だけ直せば済むようにするため */
+for(let i=1;i<=CONFIG.MAX_BOXES;i++){
+  const o=document.createElement("option"); o.value=o.textContent=String(i); $("boxes").appendChild(o);
+}
+
+function setMsg(t,cls){msg.textContent=t;msg.className="form-msg"+(cls?" "+cls:""); if(cls==="err"){msg.scrollIntoView({behavior:"smooth",block:"center"});}}
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault(); setMsg("","");
+  /* ボタンの無効化をすり抜けた送信（Enterキーなど）も止めるため、ここでも確認する */
+  if(CONFIG.SOLD_OUT||!CONFIG.OPEN)return;
+  const fd=new FormData(form), g=k=>(fd.get(k)||"").toString().trim();
+  const d={name:g("name"),kana:g("kana"),email:g("email"),tel:g("tel"),boxes:g("boxes"),note:g("note"),
+    formName:CONFIG.FORM_NAME,source:location.href};
+  if(!d.name||!d.kana){setMsg("お名前とフリガナをご入力ください。","err");return;}
+  if(!d.email||!d.tel){setMsg("メールアドレスと電話番号をご入力ください。","err");return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){setMsg("メールアドレスの形式をご確認ください。","err");return;}
+  if(!d.boxes){setMsg("恵方巻きオードブルの箱数をお選びください。","err");return;}
+  if(!$("agree").checked){setMsg("プライバシーポリシーへの同意にチェックを入れてください。","err");return;}
+  submitBtn.disabled=true;submitBtn.textContent="送信中…";
+  try{
+    const r=await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+    if(!r.ok)throw new Error("status "+r.status);
+    /* GTM計測：GA4 generate_lead／広告CVのトリガー用 */
+    (window.dataLayer=window.dataLayer||[]).push({event:"gtn_ehou_submit",form_name:CONFIG.FORM_NAME,boxes:Number(d.boxes)});
+    form.style.display="none";$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth"});
+  }catch(_){setMsg(`送信に失敗しました。時間をおいて再度お試しいただくか、お電話（${CONFIG.TEL}）でご予約ください。`,"err");submitBtn.disabled=false;submitBtn.textContent="この内容で予約する";}
+});
+</script>
 </body>
 </html>
