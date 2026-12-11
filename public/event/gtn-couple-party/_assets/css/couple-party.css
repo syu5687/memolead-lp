@@ -52,3 +52,18 @@ html, body { background-color: #f6e8e4; }
   .wrap .birth .birth__year { flex: 1.5 1 0; padding-left: 12px; padding-right: 8px; }
   .wrap .birth select.input { padding-left: 12px; padding-right: 26px; }
 }
+
+
+/* 受付状況のお知らせ（タイトル下） */
+.status-notice { margin: 20px 0 24px; padding: 18px 22px; background: #fff4f2; border: 2px solid #a8323f; border-radius: 14px; text-align: center; }
+.status-notice p { margin: 0; }
+.status-notice__label { display: inline-block; margin-bottom: 10px !important; padding: 3px 14px; background: #a8323f; color: #fff; font-size: .85rem; font-weight: 700; border-radius: 99px; letter-spacing: .08em; }
+.status-notice__thanks { margin-bottom: 4px !important; color: #5a4a44; font-size: 1rem; }
+.status-notice__text { color: #7a1f2b; font-size: 1.1rem; font-weight: 700; line-height: 1.7; }
+.status-notice__text span { display: inline-block; }
+.status-notice__text strong { font-size: 1.25em; border-bottom: 2px solid currentColor; }
+.status-notice__sub { margin-top: 6px !important; color: #5a4a44; font-size: .95rem; }
+@media (max-width: 600px) {
+  .status-notice { margin: 16px 0 20px; padding: 14px 14px; }
+  .status-notice__text { font-size: 1rem; }
+}

@@ -52,7 +52,7 @@ const FACILITIES = {
         items:[ {no:4, name:"クリスマスオードブル", price:11000, tax:814, limit:30, soldOut:true} ]},
       { key:"osechi", title:"おせち料理", tag:"12/31", time:"10:00〜13:00 CLOSE",
         dates:DATES_OSECHI, pickup:PICK_5, delivery:true,
-        items:[ {no:7, name:"和風おせち 3段重", s:28000, sTax:2074, g:29000, gTax:2148, limit:320} ]},
+        items:[ {no:7, name:"和風おせち 3段重", s:28000, sTax:2074, g:29000, gTax:2148, limit:320, soldOut:true} ]},
       { key:"nabe", title:"鍋セット", tag:"12/23・24・25 ／ 12/31", time:"クリスマス 13:00〜18:00／大晦日 10:00〜13:00",
         dates:DATES_NABE, pickup:PICK_3,
         items:[ {no:12, name:"博多水炊き", s:7000, sTax:518, g:8000, gTax:592, limit:30, soldOut:true}, {no:13, name:"博多もつ鍋", s:7000, sTax:518, g:8000, gTax:592, limit:30, soldOut:true} ]}
@@ -66,7 +66,7 @@ const FACILITIES = {
     categories:[
       { key:"osechi", title:"おせち料理", tag:"12/31", time:"10:00〜13:00 CLOSE",
         dates:DATES_OSECHI, pickup:PICK_5, delivery:true,
-        items:[ {no:8, name:"和風おせち 2段重", s:21000, sTax:1555, g:22000, gTax:1629, limit:190} ]}
+        items:[ {no:8, name:"和風おせち 2段重", s:21000, sTax:1555, g:22000, gTax:1629, limit:190, soldOut:true} ]}
     ]
   }
 };

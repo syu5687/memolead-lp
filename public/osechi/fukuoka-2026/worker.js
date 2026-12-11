@@ -45,6 +45,7 @@ var CONFIG = {
 
 var BREVO_EMAIL = "https://api.brevo.com/v3/smtp/email";
 var BREVO_CONTACT = "https://api.brevo.com/v3/contacts";
+const ORDERS_CLOSED = true;
 
 export default {
   async fetch(request, env) {
@@ -68,6 +69,10 @@ export default {
 
     const json = (obj, status = 200) =>
       new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", ...cors } });
+
+    if (ORDERS_CLOSED) {
+      return json({ ok: false, error: "全商品完売のため、受付を終了しました。" }, 410);
+    }
 
     try {
       if (!env.BREVO_API_KEY) return json({ ok: false, error: "BREVO_API_KEY 未設定" }, 500);
