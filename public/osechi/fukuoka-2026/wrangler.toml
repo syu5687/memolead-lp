@@ -12,6 +12,6 @@ binding = "DB"
 database_name = "memolead-fukuoka-osechi"
 database_id = "d8d12edd-31bc-4263-9d97-99c3597bf760"
 
-# 毎週月曜日の稼働確認メール（UTC 日曜23:00 = 日本時間 月曜08:00 に1回）
+# 全商品完売に伴い、福岡の稼働確認メールを停止。
 [triggers]
-crons = ["0 23 * * SUN"]
+crons = []
