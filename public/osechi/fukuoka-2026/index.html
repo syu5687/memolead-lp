@@ -192,16 +192,26 @@
   body.fs-1 header.hero, body.fs-1 main, body.fs-1 footer{zoom:1.12}
   body.fs-2 header.hero, body.fs-2 main, body.fs-2 footer{zoom:1.25}
   @media(max-width:560px){ .fs-ctrl{right:10px;bottom:10px;padding:5px;border-radius:12px}.fs-ctrl .fs-toggle{padding:7px 8px;font-size:11px}.fs-options{gap:4px}.fs-ctrl button{padding:6px 9px} }
+  .sold-out-notice {
+    margin-block: 24px;
+    padding: clamp(20px, 4vw, 36px) 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .sold-out-notice h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.4; }
+  .sold-out-notice p { margin: 8px 0 0; line-height: 1.7; }
+  #closed-order-content[hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="./_assets/catalog.css?v=soldout-20261122">
-<link rel="stylesheet" href="./_assets/cart.css?v=prod-v0024">
 <link rel="stylesheet" href="./_assets/cover.css?v=prod-v0024">
 </head>
 <body>
 
 
 
-<div class="preview-banner">おせち・クリスマス2026–2027｜ご注文フォーム</div>
+<div class="preview-banner">おせち・クリスマス2026–2027｜メモリード福岡</div>
 <header class="catalog-hero cover-hero">
   <div class="cover-layout">
    <div class="cover-collage" aria-label="リーフレット表紙の商品写真">
@@ -223,17 +233,21 @@
     </div>
    </div>
   </div>
-  <nav class="cover-actions" aria-label="商品・カートへのご案内">
+  <nav class="cover-actions" aria-label="商品一覧へのご案内">
    <a class="catalog-primary" href="#catalog">商品を見る <span>↓</span></a>
   </nav>
  </header>
+<section class="catalog-wrap sold-out-notice" aria-labelledby="sold-out-title">
+ <h2 id="sold-out-title">全商品完売いたしました</h2>
+ <p>たくさんのご注文をいただき、誠にありがとうございました。</p>
+</section>
 <div class="catalog-wrap season-info">
  <div><span>ご予約・お支払い締切</span><strong>2026年12月10日<small>（木）</small></strong></div>
  <div><span>クリスマスのお受け取り</span><strong>12月23日・24日・25日</strong><small>13:00〜18:00</small></div>
  <div><span>おせちのお受け取り</span><strong>12月31日<small>（木）</small></strong><small>10:00〜13:00</small></div>
 </div>
 <section class="catalog-wrap catalog-section" id="catalog" aria-labelledby="catalog-title">
-<div class="catalog-heading"><div><p class="catalog-eyebrow">LINEUP</p><h2 id="catalog-title">商品をお選びください</h2></div><p>表示価格はすべて税込です。<br>特別価格はメモリード会員のお客様が対象です。</p></div>
+<div class="catalog-heading"><div><p class="catalog-eyebrow">LINEUP</p><h2 id="catalog-title">商品一覧</h2></div><p>表示価格はすべて税込です。<br>特別価格はメモリード会員のお客様が対象です。</p></div>
  <div class="catalog-filter-sticky">
  <nav class="catalog-tabs catalog-tabs-all" aria-label="全商品表示">
   <button type="button" data-filter="all" aria-pressed="true">すべて <span>13商品</span></button>
@@ -247,9 +261,10 @@
  <p id="category-guide" class="category-guide" aria-live="polite"></p>
  <div id="category-pickup" class="category-pickup" aria-live="polite" aria-label="受け取り可能店舗"></div>
  <div class="catalog-grid" id="product-grid"></div>
- <noscript>商品紹介とフォームのご利用にはJavaScriptを有効にしてください。</noscript>
+ <noscript>商品一覧の表示にはJavaScriptを有効にしてください。</noscript>
  <p class="catalog-footnote">※限定数はリーフレット掲載の販売予定数です。現在の残数ではありません。売り切れ次第終了となります。<br>※写真はイメージです。料理内容は一部変更になる場合がございます。</p>
 </section>
+<div id="closed-order-content" hidden>
 <section class="catalog-wrap order-guide" aria-labelledby="guide-title">
  <div><p class="catalog-eyebrow">HOW TO ORDER</p><h2 id="guide-title">お申し込みの前に</h2></div>
  <div class="guide-grid"><div><b>01　気になる商品をカートへ</b><p>施設が違う商品も同じカートに追加できます。お申し込み先は商品ごとに決まっています。</p></div>
@@ -342,6 +357,7 @@
 </form>
  <section id="testReview" hidden aria-live="polite"><h2>お申し込みを受け付けました</h2><p>ご入力のメールアドレスへ申込内容を送信しました。担当者より改めてご連絡いたします。</p><pre id="testSummary"></pre></section>
 </main>
+</div>
 
 <footer class="wrap">
   <div>株式会社メモリード ／ 福岡</div>
@@ -359,11 +375,8 @@
 </div>
 
 
-<script defer src="./_assets/master.js?v=soldout-20261122"></script>
+<script defer src="./_assets/master.js?v=soldout-20261211"></script>
 <script defer src="./_assets/catalog.js?v=soldout-20261122"></script>
-<script defer src="./_assets/cart.js?v=soldout-20261122"></script>
-<script defer src="./_assets/postcode.js?v=prod-v0024"></script>
-<div class="cart-dock"><span id="dockTotal">カート 0点</span><a href="#cart">カートを確認</a></div><div id="cartToast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
