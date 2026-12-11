@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- @version v0002 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
+<!-- @version v0003 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="v0002">
+<meta name="version" content="v0003">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -24,11 +24,8 @@
   *{box-sizing:border-box}
   body{margin:0;color:var(--ink);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Meiryo",sans-serif;line-height:1.8;-webkit-text-size-adjust:100%;font-feature-settings:"palt"}
   a{color:inherit}
-  .hd{background:var(--sumi);color:#fff;text-align:center;padding:18px 16px}
-  .hd-brand{margin:0;font-family:var(--mincho);font-size:11px;letter-spacing:.28em;line-height:1.7}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
   .ttl{text-align:center;padding:44px 0 32px}
-  .ttl-en{margin:0 0 10px;font-family:var(--mincho);font-size:12px;letter-spacing:.4em;color:var(--shu);text-transform:uppercase}
   .ttl h1{margin:0;font-family:var(--mincho);font-weight:600;font-size:clamp(26px,7vw,34px);letter-spacing:.08em;line-height:1.4;color:var(--sumi)}
   .ttl-sub{margin:12px 0 0;font-size:13px;letter-spacing:.2em;color:var(--ink-soft)}
   .ttl-sub::before,.ttl-sub::after{content:"";display:inline-block;width:24px;height:1px;background:var(--shu);vertical-align:middle;margin:0 12px}
@@ -39,6 +36,7 @@
   .soldout{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(32px,10vw,56px);font-weight:700;letter-spacing:.12em;line-height:1}
   .flyer-link.is-soldout .soldout{display:flex}
   .soldout-msg{margin:0 0 48px;padding:22px 16px;border-top:2px solid var(--sumi);border-bottom:1px solid var(--line);font-family:var(--mincho);font-size:15px;font-weight:600;text-align:center;color:var(--sumi)}
+  .prep-msg{margin:0 0 48px;padding:18px 16px;border:1px solid var(--shu);font-size:14px;font-weight:400;text-align:center;color:var(--ink)}
   h2.sec{margin:0 0 6px;padding:0 0 12px;border-bottom:2px solid var(--sumi);font-family:var(--mincho);font-size:19px;font-weight:600;letter-spacing:.1em;color:var(--sumi)}
   .legend{font-size:12px;color:var(--ink-soft);margin:10px 0 26px}
   .legend .req{margin:0 2px 0 0}
@@ -75,13 +73,8 @@
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9CZ8Q4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<header class="hd">
-  <p class="hd-brand">GARDEN TERRACE NAGASAKI</p>
-</header>
-
 <main class="wrap">
   <div class="ttl">
-    <p class="ttl-en">Reservation</p>
     <h1>恵方巻きオードブル</h1>
     <p class="ttl-sub">ご予約フォーム</p>
   </div>
@@ -96,7 +89,7 @@
 
   <p class="soldout-msg" id="soldoutMsg" hidden>ご好評につき、<br>ご予約の受付を終了いたしました。<br>たくさんのお申し込み<br>ありがとうございました。</p>
 
-  <p class="soldout-msg" id="prepMsg" hidden>ただいまご予約受付の準備中です。<br>受付開始まで今しばらくお待ちください。</p>
+  <p class="prep-msg" id="prepMsg" hidden>ただいまご予約受付の準備中です。<br>受付開始まで今しばらくお待ちください。</p>
 
   <form id="theForm" novalidate>
     <h2 class="sec">ご予約内容</h2>
