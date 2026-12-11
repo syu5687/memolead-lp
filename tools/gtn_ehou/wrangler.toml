@@ -1,0 +1,12 @@
+# @version v0002 | 2026-12-11 | ガーデンテラス長崎 恵方巻きオードブル 予約フォーム Worker
+name = "memolead-gtn-ehou"
+main = "worker.js"
+compatibility_date = "2026-08-01"
+
+# 通知先・送信元は worker.js 冒頭の CONFIG で管理（vars 不要）。
+# 秘密情報： npx wrangler secret put BREVO_API_KEY
+
+# 毎日の稼働確認メールは停止中。再開するときは下の2行の先頭の # を外して再デプロイ
+# （UTC 00:00 = 日本時間 09:00）
+# [triggers]
+# crons = ["0 0 * * *"]

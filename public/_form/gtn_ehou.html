@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- @version v0003 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
+<!-- @version v0004 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="v0003">
+<meta name="version" content="v0004">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -51,7 +51,7 @@
   textarea{min-height:120px;resize:vertical}
   .hint{display:block;font-size:12px;color:var(--ink-soft);margin:6px 0 0}
   .qty{display:flex;align-items:center;gap:10px}
-  .qty select{width:120px}
+  .qty input{width:120px;text-align:right}
   .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:34px 0 26px;padding:16px 0 0;border-top:1px solid var(--line)}
   .agree input{margin-top:4px;width:17px;height:17px;accent-color:var(--sumi)}
   .agree a{font-weight:700;text-decoration:underline}
@@ -110,7 +110,7 @@
       <span class="hint">後ほど担当者より確認のお電話をいたします。</span></label>
 
     <label class="field"><span class="lb">恵方巻きオードブル<span class="req">必須</span></span>
-      <span class="qty"><select name="boxes" id="boxes"><option value="">選択</option></select><span>箱</span></span></label>
+      <span class="qty"><input type="text" name="boxes" id="boxes" inputmode="numeric" autocomplete="off" placeholder="例）2"><span>箱</span></span></label>
 
     <label class="field"><span class="lb">備考<span class="opt">任意</span></span>
       <textarea name="note" placeholder="受け取りのご希望など"></textarea></label>
@@ -136,8 +136,6 @@ const CONFIG = {
   OPEN: false,
   /* ★売り切れ表示。true=チラシに「sold out」を重ね、フォームを閉じる／false=通常受付 */
   SOLD_OUT: false,
-  /* 箱数の選択肢の上限（1〜この数まで） */
-  MAX_BOXES: 10,
   TEL: "0570-014-173"
 };
 
@@ -157,10 +155,8 @@ else if(!CONFIG.OPEN){
   submitBtn.textContent="ただいま準備中です";
 }
 
-/* 箱数の選択肢（1〜MAX_BOXES）を生成。上限を変えるときは CONFIG だけ直せば済むようにするため */
-for(let i=1;i<=CONFIG.MAX_BOXES;i++){
-  const o=document.createElement("option"); o.value=o.textContent=String(i); $("boxes").appendChild(o);
-}
+/* 全角数字（２など）で入力されても受け付けられるよう半角に変換する */
+const toHalf=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
 
 function setMsg(t,cls){msg.textContent=t;msg.className="form-msg"+(cls?" "+cls:""); if(cls==="err"){msg.scrollIntoView({behavior:"smooth",block:"center"});}}
 
@@ -169,19 +165,17 @@ form.addEventListener("submit",async e=>{
   /* ボタンの無効化をすり抜けた送信（Enterキーなど）も止めるため、ここでも確認する */
   if(CONFIG.SOLD_OUT||!CONFIG.OPEN)return;
   const fd=new FormData(form), g=k=>(fd.get(k)||"").toString().trim();
-  const d={name:g("name"),kana:g("kana"),email:g("email"),tel:g("tel"),boxes:g("boxes"),note:g("note"),
+  const d={name:g("name"),kana:g("kana"),email:g("email"),tel:g("tel"),boxes:toHalf(g("boxes")),note:g("note"),
     formName:CONFIG.FORM_NAME,source:location.href};
   if(!d.name||!d.kana){setMsg("お名前とフリガナをご入力ください。","err");return;}
   if(!d.email||!d.tel){setMsg("メールアドレスと電話番号をご入力ください。","err");return;}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){setMsg("メールアドレスの形式をご確認ください。","err");return;}
-  if(!d.boxes){setMsg("恵方巻きオードブルの箱数をお選びください。","err");return;}
+  if(!/^[1-9]\d*$/.test(d.boxes)){setMsg("恵方巻きオードブルの箱数を数字（1以上）でご入力ください。","err");return;}
   if(!$("agree").checked){setMsg("プライバシーポリシーへの同意にチェックを入れてください。","err");return;}
   submitBtn.disabled=true;submitBtn.textContent="送信中…";
   try{
     const r=await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
     if(!r.ok)throw new Error("status "+r.status);
-    /* GTM計測：GA4 generate_lead／広告CVのトリガー用 */
-    (window.dataLayer=window.dataLayer||[]).push({event:"gtn_ehou_submit",form_name:CONFIG.FORM_NAME,boxes:Number(d.boxes)});
     form.style.display="none";$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth"});
   }catch(_){setMsg(`送信に失敗しました。時間をおいて再度お試しいただくか、お電話（${CONFIG.TEL}）でご予約ください。`,"err");submitBtn.disabled=false;submitBtn.textContent="この内容で予約する";}
 });
