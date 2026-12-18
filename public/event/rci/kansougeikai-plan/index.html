@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- @version v20261218-0002 | 2026-12-18 | 伊万里 歓送迎会プラン 申込フォーム -->
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="version" content="v20261218-0002">
+<title>歓送迎会プラン お申し込み｜ロイヤルチェスター伊万里</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="./_assets/css/index.css?v=2"></head>
+<body><main><header><p class="brand">ROYAL CHESTER imari</p><h1>歓送迎会プラン<span>お申し込みフォーム</span></h1><p>ご希望の日時・人数・コースと、幹事様のご連絡先をご入力ください。</p>
+<!-- ★プラン内容：チラシに合わせて書き換えてください -->
+<div class="plan"><dl><dt>実施期間</dt><dd>2027年2月1日（月）〜4月30日（金）</dd><dt>人数</dt><dd>10名様〜</dd><dt>料金</dt><dd>お一人様 〇,〇〇〇円（税込）〜</dd><dt>会場</dt><dd>ロイヤルチェスター伊万里</dd></dl></div>
+<p class="notice">このフォームではご予約の希望を受け付けます。<br><strong>担当者からのご連絡をもってご予約確定となります。</strong></p></header>
+<div id="message" role="alert" tabindex="-1" class="error"></div>
+<form id="entry" novalidate><fieldset><legend>ご希望の日時・人数</legend>
+<label for="date">ご希望日<span class="required">必須</span></label><input id="date" name="date" type="date" required><small class="hint" id="date-hint"></small>
+<label for="date2">第2希望日 <small>任意</small></label><input id="date2" name="date2" type="date">
+<label for="time">開始時間<span class="required">必須</span></label><select id="time" name="time" required><option value="">選択してください</option></select>
+<label for="guests">ご人数<span class="required">必須</span></label><input id="guests" name="guests" type="number" inputmode="numeric" required><small class="hint" id="guests-hint"></small>
+<p class="label" id="course-label">ご希望のコース<span class="required">必須</span></p><div id="courses" class="choices" role="group" aria-labelledby="course-label"></div>
+</fieldset>
+<fieldset><legend>幹事様のご連絡先</legend>
+<label for="org">会社名・団体名 <small>任意</small></label><input id="org" name="org" autocomplete="organization" maxlength="100" placeholder="例：伊万里商事株式会社 総務課">
+<label for="name">幹事様のお名前<span class="required">必須</span></label><input id="name" name="name" autocomplete="name" maxlength="60" placeholder="例：山田 花子" required>
+<label for="kana">ふりがな<span class="required">必須</span></label><input id="kana" name="kana" maxlength="60" placeholder="例：やまだ はなこ" required>
+<label for="tel">電話番号<span class="required">必須</span></label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="例：09012345678" required><small class="hint">担当者からの確認連絡に使用します。日中つながりやすい番号をご入力ください。</small>
+<label for="email">メールアドレス<span class="required">必須</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="例：hanako@example.jp" required><small class="hint">受付確認メールをお送りします。sender@nfz33.com からのメールを受信できるよう設定してください。</small>
+<p class="label" id="membership-label">メモリード互助会の会員の有無<span class="required">必須</span></p><div class="choices" role="group" aria-labelledby="membership-label"><label class="choice"><input type="radio" name="membership" value="yes" required><span>会員である</span></label><label class="choice"><input type="radio" name="membership" value="no" required><span>会員ではない</span></label></div>
+<label for="note">ご要望・ご質問 <small>任意</small></label><textarea id="note" name="note" rows="5" maxlength="2000" placeholder="アレルギー、送迎、司会・マイクの有無、予算のご相談などがあればご記入ください。"></textarea>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label></fieldset>
+<p class="muted">ご入力いただいた個人情報は、本プランのお申し込み受付・確認メールの送信・担当者からのご連絡に使用します。</p><label class="consent"><input type="checkbox" name="consent" required><span>上記の個人情報の利用目的と、担当者からの連絡後にご予約確定となることを確認しました。</span></label><button class="button" type="submit">入力内容を確認する</button></form>
+<section id="review" class="review" tabindex="-1" hidden><h2>お申し込み内容の確認</h2><dl id="summary"></dl><p class="notice">まだ送信は完了していません。内容をご確認のうえ、下のボタンでお申し込みください。</p>
+<!-- ★サイトキー：Turnstile のサイトキーに置き換えてください -->
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG1lHYWEr4Yr1bpT" data-action="kansougei" data-language="ja"></div>
+<button id="send" class="button" type="button">この内容で申し込む</button><button id="back" class="button secondary" type="button">入力内容を修正する</button></section>
+<section id="complete" tabindex="-1" hidden><h2>お申し込みを受け付けました</h2><p>担当者から確認のご連絡を差し上げます。<strong>ご予約は担当者からの連絡後に確定します。</strong></p><p id="mail-status"></p><p>受付確認メールが見つからない場合は、迷惑メールフォルダもご確認ください。メールが届かない場合も、再送信せずお電話でお問い合わせください。</p></section>
+<noscript><p class="notice">このフォームの利用にはJavaScriptが必要です。お電話でのお問い合わせも承ります。</p></noscript>
+<footer>ロイヤルチェスター伊万里<br>お問い合わせ：<a href="tel:0955222021">0955-22-2021</a><br>営業時間 10:00〜19:00（火曜・水曜定休）</footer></main><div class="size" role="group" aria-label="文字サイズ"><span>文字</span><button type="button" data-size="16" aria-pressed="true">標準</button><button type="button" data-size="18" aria-pressed="false">大</button><button type="button" data-size="20" aria-pressed="false">特大</button></div>
+<script>
+// @version v20261218-0002 | 2026-12-18 | imari-kansougei
+// ★開催期間・時間・人数・コースを変えるときは、Worker の PLAN も同じ内容に直してください
+const CONFIG={
+endpoint:'https://rci-kansougei.nagata-714.workers.dev/submit',
+formName:'伊万里 歓送迎会プラン お申し込み',
+start:'2027-02-01',end:'2027-04-30', // 受付できる開催日の範囲
+leadDays:3,                          // 今日から何日後以降の日付を受け付けるか
+closedDays:[],                       // 受付しない日 例：['2027-03-21']
+times:['17:00','17:30','18:00','18:30','19:00','19:30'],
+minGuests:10,maxGuests:150,
+courses:{a:'Aコース 〇,〇〇〇円（税込）',b:'Bコース 〇,〇〇〇円（税込）',c:'Cコース 〇,〇〇〇円（税込）'},
+membership:{yes:'会員である',no:'会員ではない'}};
+const $=id=>document.getElementById(id);
+const form=$('entry'),review=$('review'),complete=$('complete'),msg=$('message'),send=$('send');let pending=null,busy=false,started=Date.now();
+const jst=(add=0)=>new Date(Date.now()+9*3600000+add*86400000).toISOString().slice(0,10);
+const minDate=()=>{const m=jst(CONFIG.leadDays);return m>CONFIG.start?m:CONFIG.start};
+const dateLabel=d=>{const n=new Date(d+'T00:00:00Z');return `${n.getUTCFullYear()}年${n.getUTCMonth()+1}月${n.getUTCDate()}日（${'日月火水木金土'[n.getUTCDay()]}）`};
+const okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=minDate()&&d<=CONFIG.end&&!CONFIG.closedDays.includes(d);
+const err=text=>{msg.textContent='⚠ '+text;msg.focus();msg.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+function focusPanel(p){p.hidden=false;p.focus();p.scrollIntoView({block:'start'})}
+// 画面の初期設定
+for(const id of ['date','date2']){$(id).min=minDate();$(id).max=CONFIG.end}
+$('date-hint').textContent=`${dateLabel(minDate())}〜${dateLabel(CONFIG.end)}の間でお選びください。`;
+for(const t of CONFIG.times)$('time').add(new Option(t+'〜',t));
+$('guests').min=CONFIG.minGuests;$('guests').max=CONFIG.maxGuests;$('guests').placeholder=`例：${CONFIG.minGuests+10}`;
+$('guests-hint').textContent=`${CONFIG.minGuests}名様から承ります。${CONFIG.maxGuests}名様を超える場合はお電話でご相談ください。`;
+for(const[k,v]of Object.entries(CONFIG.courses)){const l=document.createElement('label');l.className='choice';const i=document.createElement('input');i.type='radio';i.name='course';i.value=k;i.required=true;const s=document.createElement('span');s.textContent=v;l.append(i,s);$('courses').append(l)}
+if(jst()>CONFIG.end){form.hidden=true;msg.textContent='本プランの受付は終了しました。ご相談はお電話で承ります。'}
+form.addEventListener('submit',e=>{e.preventDefault();msg.textContent='';const d=Object.fromEntries(new FormData(form));for(const k of ['org','name','kana','tel','email','note','date','date2','guests'])d[k]=String(d[k]||'').trim();
+d.tel=d.tel.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s()（）ー−－-]/g,'');
+d.guests=d.guests.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
+if(!okDate(d.date)){err(`ご希望日は${dateLabel(minDate())}〜${dateLabel(CONFIG.end)}の間でお選びください。`);$('date').focus();return}
+if(d.date2&&(!okDate(d.date2)||d.date2===d.date)){err('第2希望日は、ご希望日と別の日を期間内でお選びください。');$('date2').focus();return}
+if(!CONFIG.times.includes(d.time))return err('開始時間を選択してください。');
+const g=Number(d.guests);if(!Number.isInteger(g)||g<CONFIG.minGuests||g>CONFIG.maxGuests){err(`ご人数は${CONFIG.minGuests}〜${CONFIG.maxGuests}名様の数字で入力してください。`);$('guests').focus();return}d.guests=g;
+if(!Object.hasOwn(CONFIG.courses,d.course||''))return err('ご希望のコースを選択してください。');
+if(!d.name||!d.kana)return err('幹事様のお名前とふりがなを入力してください。');
+if(!/^0\d{9,10}$/.test(d.tel)){err('電話番号は0から始まる10〜11桁で入力してください。');$('tel').focus();return}
+if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(d.email))return err('メールアドレスをご確認ください。');
+if(!Object.hasOwn(CONFIG.membership,d.membership||''))return err('メモリード互助会の会員の有無を選択してください。');
+if(!d.consent)return err('個人情報の利用目的をご確認のうえ、チェックを入れてください。');
+pending={...d,consent:true,requestId:crypto.randomUUID(),startedAt:started};
+const rows=[['ご希望日',dateLabel(d.date)],['第2希望日',d.date2?dateLabel(d.date2):'なし'],['開始時間',d.time+'〜'],['ご人数',g+'名様'],['ご希望のコース',CONFIG.courses[d.course]],['会社名・団体名',d.org||'なし'],['幹事様のお名前',d.name],['ふりがな',d.kana],['電話番号',d.tel],['メールアドレス',d.email],['メモリード互助会の会員の有無',CONFIG.membership[d.membership]],['ご要望・ご質問',d.note||'なし']];
+const sum=$('summary');sum.replaceChildren();for(const[k,v]of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;sum.append(dt,dd)}
+form.hidden=true;focusPanel(review)});
+$('back').addEventListener('click',()=>{if(busy)return;msg.textContent='';review.hidden=true;form.hidden=false;$('name').focus()});
+send.addEventListener('click',async()=>{if(busy||!pending)return;const token=window.turnstile?.getResponse()||'';if(!token)return err('「人間であることを確認します」の確認が終わるまでお待ちください。表示されない場合はページを再読み込みしてください。');
+busy=true;send.disabled=true;$('back').disabled=true;send.textContent='送信中…';msg.textContent='';
+try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pending,turnstileToken:token}),signal:AbortSignal.timeout(45000)});const d=await r.json().catch(()=>({}));
+if(!r.ok||!d.ok){if(r.status===403)throw Error('ロボット対策の確認ができませんでした。もう一度「この内容で申し込む」を押してください。');if(r.status===429)throw Error('送信が集中しています。少し時間をおいてお試しください。');if(r.status===400)throw Error('入力内容に誤りがあります。「入力内容を修正する」から内容をご確認ください。');throw Error('受付を確認できませんでした。お時間をおいて再試行するか、お電話でお問い合わせください。')}
+review.hidden=true;$('mail-status').textContent=d.user===false?'お申し込みは受け付けましたが、確認メールを送信できませんでした。担当者からのご連絡をお待ちください。':'ご入力のメールアドレスに受付確認メールをお送りしました。';focusPanel(complete);
+(window.dataLayer=window.dataLayer||[]).push({event:'imari_kansougei_submit',form_name:CONFIG.formName,course:pending.course,guests:pending.guests});pending=null}
+catch(e){window.turnstile?.reset();err(e.name==='TimeoutError'||e instanceof TypeError?'通信の結果を確認できませんでした。再試行する場合は同じ画面の送信ボタンをお使いください。お急ぎの場合はお電話ください。':e.message)}
+finally{busy=false;send.disabled=false;$('back').disabled=false;send.textContent='この内容で申し込む'}});
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.style.fontSize=b.dataset.size+'px';document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+</script></body></html>
