@@ -29,12 +29,11 @@
 <form id="entryForm" autocomplete="off" novalidate>
 <div id="errors" class="error-summary" role="alert" tabindex="-1" hidden><p>入力内容をご確認ください。</p><ul id="errorList"></ul></div>
 <section class="panel"><fieldset><legend><span class="number">01</span>参加希望日時</legend>
-<p class="schedule-note">2026年12月開催｜参加無料・各回30名・要予約。希望する地区と時間帯をそれぞれ選んでください（複数選択可）。</p>
-<fieldset class="field"><legend class="label">地区・開催日<span class="required">必須</span></legend><div class="slots" id="eventDate" tabindex="-1" aria-describedby="eventDate-error"><label class="slot"><input type="checkbox" name="eventDate" value="2026-12-09"><span><small>12月9日（水）</small><strong>伊万里地区</strong></span></label>
-<label class="slot"><input type="checkbox" name="eventDate" value="2026-12-16"><span><small>12月16日（水）</small><strong>武雄地区</strong></span></label>
-<label class="slot"><input type="checkbox" name="eventDate" value="2026-12-17"><span><small>12月17日（木）</small><strong>唐津地区</strong></span></label>
-<label class="slot"><input type="checkbox" name="eventDate" value="2026-12-19"><span><small>12月19日（土）</small><strong>嬉野地区</strong></span></label>
-<label class="slot"><input type="checkbox" name="eventDate" value="2026-12-22"><span><small>12月22日（火）</small><strong>有田地区</strong></span></label></div><p class="field-error" id="eventDate-error"></p></fieldset>
+<p class="schedule-note">参加無料・各回30名・要予約。2027年1月の開催日程は以下のとおりです。各会場の申込は開催前日までです。希望する地区と時間帯をそれぞれ選んでください（複数選択可）。</p>
+<fieldset class="field"><legend class="label">地区・開催日<span class="required">必須</span></legend><div class="slots" id="eventDate" tabindex="-1" aria-describedby="eventDate-error"><label class="slot" id="decemberSlot"><input type="checkbox" name="eventDate" value="2026-12-22"><span><small>12月22日（火）</small><strong>有田地区</strong></span></label>
+<label class="slot"><input type="checkbox" name="eventDate" value="2027-01-21"><span><small>1月21日（木）</small><strong>唐津地区</strong><small>メモリードホール唐津<br>唐津市和多田本村2666-1</small></span></label>
+<label class="slot"><input type="checkbox" name="eventDate" value="2027-01-26"><span><small>1月26日（火）</small><strong>有田地区</strong><small>メモリードホール有田中央<br>西松浦郡有田町南原甲37-1</small></span></label>
+<label class="slot"><input type="checkbox" name="eventDate" value="2027-01-27"><span><small>1月27日（水）</small><strong>鹿島地区</strong><small>メモリードホール鹿島<br>鹿島市大字重ノ木乙3054-1</small></span></label></div><p class="field-error" id="eventDate-error"></p></fieldset>
 <fieldset class="field"><legend class="label">時間帯<span class="required">必須</span></legend><div class="slots" id="timeSlot" tabindex="-1" aria-describedby="timeSlot-error"><label class="slot"><input type="checkbox" name="timeSlot" value="10:00"><span><small>第1部　受付 9:45</small><strong>10:00</strong></span></label>
 <label class="slot"><input type="checkbox" name="timeSlot" value="12:30"><span><small>第2部　受付 12:15</small><strong>12:30</strong></span></label>
 <label class="slot"><input type="checkbox" name="timeSlot" value="15:00"><span><small>第3部　受付 14:45</small><strong>15:00</strong></span></label></div><p class="field-error" id="timeSlot-error"></p></fieldset></fieldset></section>
@@ -87,9 +86,9 @@ const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'nu
 const part=t=>todayParts.find(p=>p.type===t).value;
 const today=`${part('year')}-${part('month')}-${part('day')}`,currentYear=Number(part('year'));
 function option(select,value,text){select.add(new Option(text,String(value)));}
-const dateLabels={"2026-12-09":"12月9日（水） 伊万里地区","2026-12-16":"12月16日（水） 武雄地区","2026-12-17":"12月17日（木） 唐津地区","2026-12-19":"12月19日（土） 嬉野地区","2026-12-22":"12月22日（火） 有田地区"};
+const dateLabels={"2026-12-22":"12月22日（火） 有田地区","2027-01-21":"1月21日（木） 唐津地区（メモリードホール唐津）","2027-01-26":"1月26日（火） 有田地区（メモリードホール有田中央）","2027-01-27":"1月27日（水） 鹿島地区（メモリードホール鹿島）"};
 function picks(name){return Array.from(form.querySelectorAll('input[name="'+name+'"]:checked'), el=>el.value)}
-function defaults(){for(const el of form.querySelectorAll('input[name="eventDate"]')) el.disabled=el.value<=today; $('noteCount').textContent='0';}
+function defaults(){if(today >= '2026-12-22') $('decemberSlot').style.display='none';for(const el of form.querySelectorAll('input[name="eventDate"]')) el.disabled=el.value<=today; $('noteCount').textContent='0';}
 defaults();
 function normalizeKana(value){return value.normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).trim();}
 $('kana').addEventListener('blur',()=>{$('kana').value=normalizeKana($('kana').value);});
