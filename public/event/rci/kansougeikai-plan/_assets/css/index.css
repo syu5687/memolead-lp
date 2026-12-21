@@ -1,63 +1,181 @@
-/* @version v20261218-0002 | 伊万里 歓送迎会プラン 申込フォーム */
-:root{--paper:#f6f2ea;--ink:#1a1714;--accent:#7c1f2a;--gold:#8c703f;--line:#d9d1c6}
+/* @version v20261221-0004 | 伊万里 春の宴会プラン 申込フォーム */
+:root{
+  --bg:#f6e7ea;        /* 外側の背景（薄いピンク） */
+  --panel:#fff;
+  --soft:#fcf5f6;      /* 入力欄・情報ボックス */
+  --ink:#2b2224;
+  --sub:#6d5f62;
+  --gold:#9a7436;      /* 見出し・料金（チラシの金色） */
+  --pink:#c8879a;      /* 枠線・アイコン */
+  --pink-soft:#f9e8ec; /* バッジ・選択中の背景 */
+  --btn:#b35f76;       /* ボタン */
+  --btn-dark:#8f4559;
+  --rose:#b03a4a;      /* 必須・エラー */
+  --rose-soft:#fbe3e6;
+  --line:#efdfe3;
+  --dash:#e8d3d8;
+}
 *{box-sizing:border-box}
 html{font-size:16px;scroll-padding-top:24px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Yu Gothic",Meiryo,sans-serif;line-height:1.8;font-feature-settings:"palt"}
-main{max-width:760px;margin:auto;padding:36px 24px 110px}
-header{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:30px}
-.brand{font-family:Georgia,serif;font-size:1rem;letter-spacing:.08em;color:var(--gold)}
-h1,h2,legend{font-family:"Yu Mincho",serif}
-h1{font-size:clamp(1.65rem,5.7vw,2.2rem);font-weight:600;line-height:1.6;margin:22px 0 16px}
-h1 span{display:block;font-size:.65em;margin-top:4px}
-h2{font-size:1.4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt"}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-underline-offset:3px}
 p{margin:10px 0}
-a{color:var(--accent);text-underline-offset:3px}
-.notice{border-left:3px solid var(--gold);padding:10px 16px;background:#fff;font-size:.9375rem}
-.plan{margin:22px 0;font-size:.9375rem}
-.plan dl{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;margin:0}
-.plan dt{font-weight:700}
-.plan dd{margin:0}
-.muted,small{color:#625b52;font-size:.875rem}
-fieldset{border:0;border-top:1px solid var(--line);padding:24px 0 30px;margin:0;min-width:0}
-legend{padding:0 14px 0 0;font-size:1.3rem;font-weight:600}
-label,.label{display:block;font-weight:600;margin:22px 0 8px}
-.required{font-family:Meiryo,sans-serif;display:inline-block;font-size:.75rem;line-height:1.6;padding:1px 7px;background:var(--accent);color:white;margin-left:10px;vertical-align:middle}
-input:not([type=radio]):not([type=checkbox]),select,textarea{display:block;width:100%;font:inherit;color:var(--ink);border:1px solid #aaa095;border-radius:3px;background:white;padding:12px;min-height:49px}
-textarea{resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b3965d;outline-offset:3px}
-input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{display:flex;gap:10px;align-items:center;border:1px solid #aaa095;background:white;padding:13px 12px;margin:0;cursor:pointer;font-weight:400;line-height:1.6;min-height:55px}
-.choice:has(input:checked){border:2px solid var(--accent);padding:12px 11px;background:#fff7f7}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.hint{display:block;margin-top:7px}
-.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:20px 0}
-.consent input{margin-top:4px}
-.button{display:block;width:100%;min-height:52px;padding:14px 20px;background:var(--accent);color:white;font:inherit;font-weight:600;border:1px solid var(--accent);cursor:pointer;margin:18px 0}
-.button.secondary{background:transparent;color:var(--accent)}
-.button:disabled{opacity:.6;cursor:wait}
 [hidden]{display:none!important}
-.error{background:var(--accent);color:white;font-weight:700;padding:16px;margin:20px 0;animation:shake .2s 2}
+
+/* 外枠 */
+.site{margin:0;padding:22px 16px 0;text-align:center;font-size:.875rem;color:var(--sub);letter-spacing:.12em}
+.panel{max-width:760px;margin:16px auto 60px;background:var(--panel);border-radius:28px;padding:48px 56px 56px}
+
+/* タイトル */
+.head{text-align:center;margin-bottom:28px}
+.period{display:inline-block;background:var(--pink-soft);color:var(--btn-dark);font-weight:700;font-size:.95rem;padding:4px 18px;border-radius:999px;letter-spacing:.06em}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;letter-spacing:.12em;line-height:1.4;margin:14px 0 4px}
+.lead{margin:0;color:var(--sub);font-size:1.05rem;letter-spacing:.14em}
+
+/* チラシ */
+.flyer{border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(120,60,75,.08)}
+.flyer-zoom{text-align:right;font-size:.875rem;margin:8px 0 0}
+
+/* 早期予約特典 */
+.perk{border:2px solid #e5bcc7;background:#fdf6f8;border-radius:20px;padding:26px 24px 24px;margin:32px 0 16px;text-align:center}
+.perk-tag{display:inline-block;background:var(--btn);color:#fff;font-size:.85rem;font-weight:700;letter-spacing:.1em;padding:3px 16px;border-radius:999px}
+.perk-title{font-size:1.5rem;font-weight:700;color:var(--btn-dark);letter-spacing:.12em;margin:10px 0 2px}
+.perk-lead{margin:0 0 18px;font-size:.95rem}
+.perk-lead strong{color:var(--btn-dark)}
+.perk-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.perk-list li{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;line-height:1.5;font-weight:700;letter-spacing:0;white-space:nowrap}
+.icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;border:1.5px solid #e5bcc7;color:var(--btn)}
+.icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.choice .icon{width:40px;height:40px;flex-shrink:0}
+.choice .icon svg{width:22px;height:22px}
+
+/* 情報ボックス */
+.info{background:var(--soft);border-radius:18px;padding:8px 26px}
+.info>div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:16px 0;border-bottom:1px dashed var(--dash)}
+.info>div:last-child{border-bottom:0}
+.info dt{color:var(--gold);font-weight:700}
+.info dd{margin:0}
+.price-table{width:100%;max-width:360px;border-collapse:collapse}
+.price-table caption{text-align:left;color:var(--sub);font-size:.9rem;padding-bottom:4px}
+.price-table th{text-align:left;font-weight:400;padding:6px 0;border-bottom:1px solid var(--line)}
+.price-table td{text-align:right;font-weight:700;padding:6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.price-table tr:last-child th,.price-table tr:last-child td{border-bottom:0}
+.info h3{font-size:1rem;margin:4px 0 2px}
+.info ul{list-style:none;margin:0 0 10px;padding:0}
+.info li::before{content:"・"}
+
+/* フォーム */
+.form-title{font-size:1.5rem;letter-spacing:.1em;margin:48px 0 6px}
+.form-note{font-size:.875rem;color:var(--sub);margin:0 0 8px}
+.section{float:left;width:100%;font-size:1.1rem;color:var(--gold);letter-spacing:.1em;margin:44px 0 0;padding:28px 0 6px;border-top:1px solid var(--line)}
+.section+*{clear:both}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+label,.label{display:block;font-weight:700;margin:26px 0 10px}
+.badge,.required,.optional{display:inline-block;font-size:.75rem;line-height:1.6;padding:1px 9px;border-radius:999px;margin-left:10px;vertical-align:2px;font-weight:700;letter-spacing:.04em}
+.required{background:var(--rose-soft);color:var(--rose)}
+.optional{background:#f1eaeb;color:var(--sub)}
+input:not([type=radio]):not([type=checkbox]),select,textarea{display:block;width:100%;font:inherit;letter-spacing:.02em;color:var(--ink);border:1px solid transparent;border-radius:12px;background:var(--soft);padding:14px 18px;min-height:54px}
+input::placeholder,textarea::placeholder{color:#aa9e93}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+textarea{resize:vertical;min-height:150px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink);background:#fff}
+button:focus-visible,a:focus-visible,.choice:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:3px}
+.hint{display:block;margin-top:8px;font-size:.875rem;color:var(--sub)}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--btn);flex-shrink:0;margin:0}
+
+/* 選択カード */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices.one{grid-template-columns:1fr}
+.choice{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;background:#fff;padding:14px 18px;margin:0;cursor:pointer;font-weight:700;min-height:60px;transition:border-color .15s,background .15s}
+.choice:hover{border-color:#e2b9c4}
+.choice:has(input:checked){border-color:var(--btn);background:var(--pink-soft)}
+.plan-name{white-space:pre-line;line-height:1.6;font-weight:400;font-size:.9rem;color:var(--sub)}
+.plan-name::first-line{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.choice .price{margin-left:auto;white-space:nowrap;font-size:.95rem}
+.choice small{font-weight:400}
+
+/* プランを選んだあとに開く欄 */
+.detail{border:2px solid var(--btn);border-top:0;border-radius:0 0 16px 16px;margin-top:-14px;padding:6px 18px 18px;background:#fff}
+.choice:has(input[name=plan]:checked){border-radius:16px 16px 0 0}
+.detail .label{margin-top:16px}
+.step-name small[data-price]{display:inline;margin-left:8px;color:var(--gold);font-size:.85rem;font-weight:700;white-space:nowrap}
+.step:has(+ [hidden]){border-bottom:0}
+.hint.warn{color:var(--rose);font-weight:700}
+.calc{margin-top:16px;background:var(--pink-soft);border-radius:14px;padding:14px 18px}
+.calc-title{margin:0 0 6px;font-weight:700;color:var(--btn-dark)}
+.calc-title small{font-weight:400;font-size:.8rem;color:var(--sub)}
+.calc dl{margin:0}
+.calc dl>div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:3px 0}
+.calc dd{margin:0;white-space:nowrap}
+.calc-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0;padding-top:8px;border-top:1px solid #e9c9d2;font-weight:700}
+.calc-total strong{font-size:1.6rem;color:var(--btn-dark);letter-spacing:.04em}
+
+/* 人数ステッパー */
+.stepper{background:var(--soft);border-radius:18px;padding:4px 22px}
+.step{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px dashed var(--dash)}
+.step:last-child{border-bottom:0}
+.step-name{font-weight:700;margin:0;flex:1}
+.step-name small{display:block;font-weight:400;color:var(--sub);font-size:.8rem}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--btn);font:inherit;font-size:1.4rem;font-weight:700;line-height:1;cursor:pointer;flex-shrink:0}
+.step button:disabled{opacity:.35;cursor:default}
+.step input:not([type=radio]):not([type=checkbox]){width:3.4em;min-height:44px;padding:4px;text-align:center;font-size:1.25rem;background:transparent;border-radius:8px}
+.step .unit{font-size:.9rem;color:var(--sub)}
+.total{margin:12px 4px 0;font-weight:700;text-align:right}
+.total strong{font-size:1.3rem;color:var(--gold)}
+
+/* 同意・ボタン */
+.privacy{font-size:.875rem;color:var(--sub);margin-top:36px}
+.consent{display:flex;align-items:flex-start;gap:12px;font-weight:400;margin:14px 0 0}
+.consent input{margin-top:5px}
+.actions{text-align:center;margin-top:36px}
+.button{display:block;width:100%;max-width:400px;margin:16px auto 0;min-height:60px;padding:14px 24px;border:0;border-radius:999px;background:var(--btn);box-shadow:0 4px 0 var(--btn-dark);color:#fff;font:inherit;font-size:1.1rem;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:background .1s}
+.button:active{background:var(--btn-dark)}
+.button.secondary{background:#fff;color:var(--btn);border:2px solid var(--btn);box-shadow:none}
+.button:disabled{opacity:.6;cursor:wait}
+.actions .hint{text-align:center}
+
+/* エラー・確認・完了 */
+.error{background:var(--rose-soft);color:var(--rose);border-radius:14px;font-weight:700;padding:16px 20px;margin:24px 0;animation:shake .2s 2}
 .error:empty{display:none}
-.review dl{margin:20px 0}
-.review dt{font-weight:700;padding-top:14px;border-top:1px solid var(--line)}
-.review dd{margin:5px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.cf-turnstile{margin:20px 0;min-height:65px}
-footer{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;font-size:.875rem}
-.size{position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:5px;background:white;border:1px solid var(--line);padding:6px 8px;font-size:.875rem;z-index:3}
-.size button{font:inherit;background:white;border:1px solid #aaa095;min-height:38px;min-width:40px;cursor:pointer}
-.size button[aria-pressed=true]{background:var(--ink);color:white}
-@keyframes shake{25%{transform:translateX(-3px)}
-75%{transform:translateX(3px)}
+.review h2,.complete h2{font-size:1.5rem;letter-spacing:.1em;text-align:center;margin:8px 0 20px}
+.review dl{background:var(--soft);border-radius:18px;padding:6px 26px;margin:0 0 20px}
+.review dl>div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--dash)}
+.review dl>div:last-child{border-bottom:0}
+.review dt{color:var(--gold);font-weight:700}
+.review dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.estimate{border:2px solid var(--pink);background:#fdf6f8;border-radius:16px;padding:16px 22px;margin:0 0 20px;text-align:center}
+.estimate p{margin:0}
+.estimate strong{display:block;font-size:1.8rem;color:var(--gold);letter-spacing:.06em}
+.estimate small{color:var(--sub)}
+.notice{background:#fdf6f8;border-radius:14px;padding:14px 20px;font-size:.95rem}
+.cf-turnstile{margin:24px 0 0;min-height:65px;display:flex;justify-content:center}
+
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:.875rem;color:var(--sub);text-align:center}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+/* 文字サイズ */
+.size{position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(120,60,75,.15);padding:6px 10px;font-size:.8rem;z-index:3}
+.size button{font:inherit;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:34px;min-width:40px;cursor:pointer}
+.size button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(max-width:600px){
+  .panel{border-radius:20px;padding:32px 20px 40px;margin:12px 10px 80px}
+  .info{padding:4px 18px}
+  .info>div,.review dl>div{grid-template-columns:1fr;gap:2px}
+  .review dl{padding:6px 18px}
+  .choices{grid-template-columns:1fr}
+  .choice:has(.plan-name){flex-wrap:wrap}
+  .choice:has(.plan-name) .price{margin-left:34px;width:100%;margin-top:-4px}
+  .stepper{padding:2px 14px}
+  .detail{padding:4px 12px 14px}
+  .step-name small[data-price]{display:block;margin-left:0}
+  .step button{width:42px;height:42px}
+  .perk{padding:22px 14px 20px}
+  .perk-list{display:flex;flex-wrap:wrap;justify-content:center;row-gap:18px;gap:18px 0}
+  .perk-list li{flex:0 0 33.33%;font-size:.8rem}
+  .perk-title{font-size:1.3rem}
+  .size{bottom:8px;right:8px}
 }
-@media(max-width:480px){main{padding:24px 20px 110px}
-.choices,.row{grid-template-columns:1fr}
-.plan dl{grid-template-columns:1fr;gap:0}
-.plan dd{margin-bottom:8px}
-.choice{font-size:.9375rem}
-.brand{font-size:.875rem}
-.size{bottom:8px;right:8px}
-}
-@media(prefers-reduced-motion:reduce){.error{animation:none}
-}
+@media(prefers-reduced-motion:reduce){.error{animation:none}.button,.choice{transition:none}}
