@@ -22,6 +22,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./_assets/css/form.css">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+html:has(#flyer-view[open]) { overflow:hidden }
+#flyer-view { margin:auto; padding:0; border:0; width:min(96vw,1200px); max-width:96vw; max-height:94dvh; background:#16233b; border-radius:10px }
+#flyer-view::backdrop { background:rgba(0,0,0,.8) }
+#flyer-view form { margin:0; padding:4px; text-align:right }
+#flyer-view button { color:white; background:transparent; border:0; font-size:16px; padding:10px 16px; cursor:pointer }
+#flyer-view div { max-height:calc(90vh - 58px); max-height:calc(90dvh - 58px); overflow:auto; overscroll-behavior:contain }
+#flyer-view img { width:100%; min-width:760px; max-width:none; height:auto }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -43,8 +52,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- チラシ -->
   <figure class="flyer">
-	<img src="./_assets/img/winter-beer02.pdf" alt="冬の三大ごちそう祭り 2027 チラシ" width="1200" height="1697" loading="eager">
+    <a id="flyer-open" href="./_assets/img/rcn-2027-large.jpg" style="display:block;cursor:zoom-in;text-align:center">
+      <img src="./_assets/img/rcn-2027-small.jpg" alt="冬の三大ごちそう祭り 2027 チラシ" width="849" height="1200" fetchpriority="high">
+      <span style="display:inline-block;padding:10px 0;text-decoration:underline">チラシを拡大する</span>
+    </a>
   </figure>
+  <dialog id="flyer-view" aria-label="チラシ拡大表示">
+    <form method="dialog"><button autofocus>× 閉じる</button></form>
+    <div tabindex="0"><img alt="冬の三大ごちそう祭り 2027 チラシ拡大版"></div>
+  </dialog>
+  <script>
+    (() => {
+      const link = document.getElementById('flyer-open');
+      const view = document.getElementById('flyer-view');
+      if (!view.showModal) return;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        view.querySelector('img').src = link.href;
+        view.showModal();
+        view.querySelector('div').scrollTo(0, 0);
+      });
+      view.addEventListener('click', event => {
+        if (event.target === view) view.close();
+      });
+    })();
+  </script>
 
   <!-- 説明・ご案内 -->
   <section class="guide" aria-labelledby="guide-title">
