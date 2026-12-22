@@ -59,3 +59,11 @@
 
 ## 通知先メール修正（2026-12-10 / 2件目）
 nishikawamino@memolead.comをnishikawamino@memolead.co.jpへ修正。その他5宛先と自動返信は維持。Worker v20261210-0002。
+
+## 通知先2件差し替え（2026-12-15）
+- sakaiasa@memolead.co.jp → sakai-asa@memolead.co.jp
+- nishikawamino@memolead.co.jp → nishikawa-mino@memolead.co.jp
+旧2件は現行設定から削除。他4宛先を維持し、合計6件。Worker v20261215-0001。実配信テストは行わない。
+
+## 満枠の受付停止（v0005）
+伊万里のみ1/22 14:00、1/23 12:00、1/24 10:00を選択肢から除外。Workerでも同じ3枠を拒否。山本は1/23・24とも全4枠を維持。

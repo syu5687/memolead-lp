@@ -1,5 +1,5 @@
-// @version v20261210-0002 | 2026-12-10 | imari-seijin | Brevo mail handler
-export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakaiasa@memolead.co.jp','nishikawamino@memolead.co.jp','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},times:['10:00','12:00','14:00','16:00'],membership:{yes:'会員である',no:'会員ではない'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
+// @version v0005 | 2026-12-15 | imari-seijin | Brevo mail handler
+export const CONFIG={origin:'https://memolead-lp-665477084949.asia-northeast1.run.app',url:'https://memolead-lp-665477084949.asia-northeast1.run.app/imari/seijin/',to:['mk@emanet.jp','uragou-rin@memolead.co.jp','rin.tvxq.102@icloud.com','sakai-asa@memolead.co.jp','nishikawa-mino@memolead.co.jp','nishino-yuu@memolead.co.jp'],from:{name:'ロイヤルチェスター伊万里',email:'noreply@nfz33.com'},blocked:{imari:{'2027-01-22':['14:00'],'2027-01-23':['12:00'],'2027-01-24':['10:00']}},times:['10:00','12:00','14:00','16:00'],membership:{yes:'会員である',no:'会員ではない'},venues:{imari:'ロイヤルチェスター伊万里',yamamoto:'メモリードホール山本'},schedule:{imari:['2027-01-22','2027-01-23','2027-01-24'],yamamoto:['2027-01-23','2027-01-24']}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function validate(d,now=Date.now()){
  if(!d||typeof d!=='object'||Array.isArray(d))return null;
@@ -9,7 +9,7 @@ export function validate(d,now=Date.now()){
  if(!/^0\d{9,10}$/.test(out.tel)||! /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(out.email))return null;
  const dates=Object.hasOwn(CONFIG.schedule,out.venue)?CONFIG.schedule[out.venue]:[];
  const today=new Date(now+9*3600000).toISOString().slice(0,10);
- if(!dates.includes(out.date)||out.date<today||!CONFIG.times.includes(out.time))return null;
+ if(!dates.includes(out.date)||out.date<today||!CONFIG.times.includes(out.time)||CONFIG.blocked[out.venue]?.[out.date]?.includes(out.time))return null;
  if(!Object.hasOwn(CONFIG.membership,out.membership))return null;
  if(d.consent!==true||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(out.requestId))return null;
  if(!Number.isFinite(d.startedAt)||now-d.startedAt<2500||d.startedAt>now)return null;

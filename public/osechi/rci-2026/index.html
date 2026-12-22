@@ -23,6 +23,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<script type="text/javascript" src="./_assets/js/script.js"></script>
 	<script type="text/javascript" src="./_assets/js/jquery.fancybox.min.js"></script>
 
+	<!-- ▼受付終了のお知らせ用スタイル（来年はこのstyleごと削除してOK） -->
+	<style>
+	.closed-notice {
+		max-width: 600px;
+		margin: 30px auto 40px;
+		padding: 24px 20px;
+		background: #fff;
+		border: 2px solid #990000;
+		color: #333;
+		font-size: 16px;
+		line-height: 1.8;
+		text-align: center;
+	}
+	.closed-notice p {
+		margin: 0;
+	}
+	.closed-notice .closed-notice-title {
+		font-size: 22px;
+		font-weight: bold;
+		color: #990000;
+		margin: 0 0 10px;
+	}
+	@media (max-width: 768px) {
+		.closed-notice { width: 90%; font-size: 14px; box-sizing: border-box; }
+		.closed-notice .closed-notice-title { font-size: 18px; }
+	}
+	</style>
+	<!-- ▲受付終了のお知らせ用スタイル -->
+
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -36,6 +65,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			<div class="menu">
 				<img class="wow fadeIn" src="./_assets/img/osechi2026_top.jpg?v4" width="100%" height="auto" alt="プレミアムおせち">
 			</div>
+
+			<!-- ▼受付終了のお知らせ（来年はこのブロックを削除） -->
+			<div class="closed-notice">
+				<p class="closed-notice-title">受付終了のお知らせ</p>
+				<p>2026年のおせち・クリスマスのご予約は、<br class="sp">受付を終了いたしました。<br>
+				たくさんのご応募をいただき、<br class="sp">誠にありがとうございました。</p>
+			</div>
+			<!-- ▲受付終了のお知らせ -->
 
 			<ul class="tab-nav wow fadeIn">
 				<li class="tab-nav-item active" data-tab="osechi">おせち</li>
@@ -334,6 +371,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		</div>
 	</div>
 
+	<!-- ▼受付中のボタン（来年はこの行と「▲受付中のボタン」の行を削除すると復活します）
 	<div class="btn_reserve wow fadeInUp">
 		<ul>
 			<li class="fair_reserve" >
@@ -343,10 +381,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			</li>
 		</ul>
 	</div>
+	▲受付中のボタン -->
 
 	</div>
 
-	<!-- 予約フォーム モーダル -->
+	<!-- 予約フォーム モーダル（ボタンを止めているので、受付終了中は表示されません。来年もそのまま使えます） -->
 	<div id="reserveModalOverlay" class="reserve-modal-overlay">
 		<div class="reserve-modal-box">
 			<button type="button" id="js-close-reserve-modal" class="reserve-modal-close" aria-label="閉じる">&times;</button>
