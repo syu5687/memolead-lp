@@ -1,4 +1,4 @@
-# @version v0001 | 2026-12-07 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム Worker
+# @version v0003 | 2026-12-22 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム Worker
 name = "memolead-hfi-daiko"
 main = "worker.js"
 compatibility_date = "2026-08-01"
@@ -6,6 +6,8 @@ compatibility_date = "2026-08-01"
 # 通知先・送信元は worker.js 冒頭の CONFIG で管理（vars 不要）。
 # 秘密情報： npx wrangler secret put BREVO_API_KEY
 
-# 毎日の稼働確認メール（UTC 00:00 = 日本時間 09:00）。不要なら [triggers] ごと削除。
+# 稼働確認メール：毎週水曜 UTC 00:00（日本時間 09:00）に起動し、worker.js 側で隔週に間引く（Cronだけでは隔週を指定できないため）。
+# 停止するときは crons = [] にして再デプロイ。
+# ※ [triggers] ごと削除すると Cloudflare 側の既存Cronが残るため、必ず空配列で指定する。
 [triggers]
-crons = ["0 0 * * *"]
+crons = ["0 0 * * WED"]

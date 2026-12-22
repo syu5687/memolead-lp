@@ -1,9 +1,9 @@
 /**
- * @version v0005 | 2026-12-09 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム送信Worker | Cloudflare Workers
+ * @version v0006 | 2026-12-22 | ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム送信Worker | Cloudflare Workers
  *
  * フォーム(HTML)からのJSONを受け取り、Brevoで
  *   ①担当者へ通知 ②申込者へ受付確認(自動返信) ③任意でコンタクト登録。
- * さらに毎日1回、稼働確認メールを送る(Cron Trigger)。
+ * さらに2週間に1回（水曜 9:00）、稼働確認メールを送る(Cron Trigger)。
  * ※ bridal-ring/worker.js と同じ構成。違いは CONFIG と本文の文言・色のみ。
  *
  * 秘密情報は BREVO_API_KEY のみ： npx wrangler secret put BREVO_API_KEY
@@ -29,7 +29,8 @@ var CONFIG = {
   AUTO_REPLY_SUBJECT: "【ホテルフラッグス諫早】幹事おまかせサポートプランのお申し込みを承りました",
   AUTO_REPLY_NOTE: "※このメールは自動送信用メールアドレスです。返信はできません。",
   BREVO_LIST_ID: null,                    // コンタクト登録する場合のみリストID
-  MONITOR_TO: "matsufuji@emanet.jp",             // 毎日の稼働確認メール宛先（管理側のみ。ホテルには送らない）
+  MONITOR_TO: "matsufuji@emanet.jp",             // 稼働確認メール宛先（管理側のみ。ホテルには送らない）
+  MONITOR_START: "2026-12-23T00:00:00Z",  // 隔週の起点（UTC。日本時間 12/23(水) 9:00）。ここから2週間ごとに送る
   MONITOR_SUBJECT: "【自動稼働確認】幹事おまかせサポートプラン 申込フォーム 正常稼働中",
   FORM_NAME: "ホテルフラッグス諫早 幹事おまかせサポートプラン 申込フォーム",
   FORM_URL: "https://memolead-lp-665477084949.asia-northeast1.run.app/public/hfi_daiko/",
@@ -138,9 +139,13 @@ export default {
     }
   },
 
-  // 毎日の稼働確認（Cron Trigger）。届いていれば Worker＋Brevo は正常。
+  // 2週間に1回の稼働確認（Cron Trigger）。届いていれば Worker＋Brevo は正常。
   async scheduled(event, env, ctx) {
     if (!env.BREVO_API_KEY) return;
+    // Cronは毎週水曜に起動するので、起点から奇数週目は送らずに終了して隔週にする
+    const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    const weeks = Math.round((event.scheduledTime - Date.parse(CONFIG.MONITOR_START)) / WEEK_MS);
+    if (weeks % 2 !== 0) return;
     const now = new Date().toISOString();
     const escM = (s) => String(s ?? "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
     const formLink = CONFIG.FORM_URL
@@ -150,7 +155,7 @@ export default {
       sender: { name: CONFIG.FROM_NAME, email: CONFIG.FROM_EMAIL },
       to: [{ email: CONFIG.MONITOR_TO }],
       subject: CONFIG.MONITOR_SUBJECT,
-      htmlContent: `<div style="font-family:sans-serif;line-height:1.8;color:#222;"><p>フォームのメール送信機能は<b>正常に稼働しています</b>。</p>${formLink}<p>この自動確認メールが毎日届いていれば正常です。届かない日があれば要確認。</p><p style="font-size:12px;color:#888;">自動送信／${now} UTC</p></div>`
+      htmlContent: `<div style="font-family:sans-serif;line-height:1.8;color:#222;"><p>フォームのメール送信機能は<b>正常に稼働しています</b>。</p>${formLink}<p>この自動確認メールが2週間に1回（水曜 9:00頃）届いていれば正常です。届かない回があれば要確認。</p><p style="font-size:12px;color:#888;">自動送信／${now} UTC</p></div>`
     };
     ctx.waitUntil(fetch(BREVO_EMAIL, { method: "POST", headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", "accept": "application/json" }, body: JSON.stringify(body) }));
   }

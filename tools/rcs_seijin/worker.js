@@ -1,10 +1,10 @@
 /**
- * @version v0004 | 2026-12-01 | ロイヤルチェスター佐賀 成人式振袖展示会 お問い合わせフォーム送信Worker（来館日を1/22〜1/25の4日に限定・日ごとの時間帯） | Cloudflare Workers
+ * @version v0005 | 2026-12-22 | ロイヤルチェスター佐賀 成人式振袖展示会 お問い合わせフォーム送信Worker（来館日を1/22〜1/25の4日に限定・日ごとの時間帯） | Cloudflare Workers
  *
  * ftk-amu05 の Worker と同じ構成（form-mailer からの置き換え）。
  * フォーム(HTML)からのJSONを受け取り、Brevoで
  *   ①管理者へ投稿通知 ②お客様へ自動返信（メールアドレスの入力があるときだけ）。
- * さらに毎日1回、稼働確認メールを送る(Cron Trigger)。
+ * さらに2週間に1回（水曜 9:00）、稼働確認メールを送る(Cron Trigger)。
  *
  * 秘密情報： npx wrangler secret put BREVO_API_KEY
  *           npx wrangler secret put TEST_KEY（受付前のテスト送信用の合言葉）
@@ -30,7 +30,8 @@ var CONFIG = {
   ALLOWED_ORIGINS: [                       // 受付を許可するオリジン（設置元のみ）
     "https://memolead-lp-665477084949.asia-northeast1.run.app"
   ],
-  MONITOR_TO: "matsufuji@emanet.jp",       // ★ 毎日の稼働確認メール宛先（管理側のみ）
+  MONITOR_TO: "matsufuji@emanet.jp",       // ★ 稼働確認メール宛先（管理側のみ）
+  MONITOR_START: "2026-12-23T00:00:00Z",   // 隔週の起点（UTC。日本時間 12/23(水) 9:00）。ここから2週間ごとに送る
   MONITOR_SUBJECT: "【自動稼働確認】RCS成人式振袖展示会 お問い合わせフォーム 正常稼働中",
   FORM_NAME: "ロイヤルチェスター佐賀 成人式振袖展示会 お問い合わせフォーム",
   FORM_URL: "https://memolead-lp-665477084949.asia-northeast1.run.app/public/rcs_seijin/",
@@ -172,15 +173,19 @@ export default {
     }
   },
 
-  // 毎日の稼働確認（Cron Trigger）。届いていれば Worker＋Brevo は正常。
+  // 2週間に1回の稼働確認（Cron Trigger）。届いていれば Worker＋Brevo は正常。
   async scheduled(event, env, ctx) {
     if (!env.BREVO_API_KEY) return;
+    // Cronは毎週水曜に起動するので、起点から奇数週目は送らずに終了して隔週にする
+    const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    const weeks = Math.round((event.scheduledTime - Date.parse(CONFIG.MONITOR_START)) / WEEK_MS);
+    if (weeks % 2 !== 0) return;
     const now = new Date().toISOString();
     const body = {
       sender: { name: CONFIG.FROM_NAME, email: CONFIG.FROM_EMAIL },
       to: [{ email: CONFIG.MONITOR_TO }],
       subject: CONFIG.MONITOR_SUBJECT,
-      htmlContent: `<div style="font-family:sans-serif;line-height:1.8;color:#222;"><p>フォームのメール送信機能は<b>正常に稼働しています</b>。</p><p style="font-size:13px;color:#555;">対象フォーム：<a href="${CONFIG.FORM_URL}">${CONFIG.FORM_NAME}</a></p><p>この自動確認メールが毎日届いていれば正常です。届かない日があれば要確認。</p><p style="font-size:12px;color:#888;">自動送信／${now} UTC</p></div>`
+      htmlContent: `<div style="font-family:sans-serif;line-height:1.8;color:#222;"><p>フォームのメール送信機能は<b>正常に稼働しています</b>。</p><p style="font-size:13px;color:#555;">対象フォーム：<a href="${CONFIG.FORM_URL}">${CONFIG.FORM_NAME}</a></p><p>この自動確認メールが2週間に1回（水曜 9:00頃）届いていれば正常です。届かない回があれば要確認。</p><p style="font-size:12px;color:#888;">自動送信／${now} UTC</p></div>`
     };
     ctx.waitUntil(fetch(BREVO_EMAIL, { method: "POST", headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", "accept": "application/json" }, body: JSON.stringify(body) }));
   }

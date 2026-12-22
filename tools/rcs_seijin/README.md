@@ -1,21 +1,24 @@
 # ロイヤルチェスター佐賀 成人式振袖展示会 LP（お問い合わせフォーム）
 
-- @version v0003 | 2026-12-01（PCでもスマホと同じ幅（最大430px）で中央表示。背景画像はなし）
+- @version v0004 | 2026-12-22（Worker一式とこのREADMEを public/rcs_seijin/ から tools/rcs_seijin/ へ移動。稼働確認メールを隔週水曜9:00に変更）
+- v0003 | 2026-12-01（PCでもスマホと同じ幅（最大430px）で中央表示。背景画像はなし）
 - v0002 | 2026-12-01（来館希望日を 2027/1/22〜1/25 の4日に限定し、日ごとに時間帯を変更）
 - v0001 | 2026-12-01（form-mailer の埋め込みフォームを Brevo API 送信の自前フォームに置き換え）
-- 配置先：`/public/rcs_seijin/`
+- 配置先：ページ `/public/rcs_seijin/`（index.html・_assets・thanks）／Worker `/tools/rcs_seijin/`（このREADMEもここ）
 - 公開URL：https://memolead-lp-665477084949.asia-northeast1.run.app/public/rcs_seijin/
 - 構成：Cloud Run（LP設置）＋ Cloudflare Worker `memolead-rcs-seijin` ＋ Brevo（管理者通知＋お客様自動返信）。ftk-amu05 と同じ構成
 
 ## ファイル
 | ファイル | 内容 |
 |---|---|
-| index.html | LP本体。フォームは末尾の `#rcsForm`（form-mailer の embed.js は削除済み） |
-| _assets/css/form.css | フォーム・完了ページのCSS。修正したら index.html の `form.css?` の値を上げる |
-| _assets/js/form.js | フォームのスクリプト（`FORM_CONFIG`：送信先・来館日と時間帯／項目の切り替え／送信／計測）。修正したら `form.js?` の値を上げる |
-| thanks/index.html | 送信完了ページ（noindex） |
-| worker.js | Brevo送信Worker（管理者通知・お客様自動返信・毎日の稼働確認メール） |
-| wrangler.toml | Worker設定（Cron=毎日JST 9:00） |
+| public/rcs_seijin/index.html | LP本体。フォームは末尾の `#rcsForm`（form-mailer の embed.js は削除済み） |
+| public/rcs_seijin/_assets/css/form.css | フォーム・完了ページのCSS。修正したら index.html の `form.css?` の値を上げる |
+| public/rcs_seijin/_assets/js/form.js | フォームのスクリプト（`FORM_CONFIG`：送信先・来館日と時間帯／項目の切り替え／送信／計測）。修正したら `form.js?` の値を上げる |
+| public/rcs_seijin/thanks/index.html | 送信完了ページ（noindex） |
+| tools/rcs_seijin/worker.js | Brevo送信Worker（管理者通知・お客様自動返信・隔週の稼働確認メール） |
+| tools/rcs_seijin/wrangler.toml | Worker設定（Cron=毎週水曜JST 9:00に起動し、worker.js側で隔週に間引く。停止は `crons = []`） |
+| tools/rcs_seijin/.htaccess | Require all denied（外部からの閲覧を拒否） |
+| tools/rcs_seijin/.gitignore | .wrangler/・.dev.vars・.env を除外 |
 
 ## 項目（form-mailer と同じ）
 1. お問い合わせ内容（必須）… `visit`＝来館問い合わせ／`consult`＝予定が合わない方はいつでも相談
@@ -54,7 +57,7 @@
 - 切り替え：値を変更 → `npx wrangler deploy`。
 
 ## Worker デプロイ（初回）
-`public/rcs_seijin` フォルダで実行：
+`tools/rcs_seijin` フォルダで実行：
 ```bash
 npx wrangler deploy
 ```

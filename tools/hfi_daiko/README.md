@@ -13,8 +13,8 @@
 | public/hfi_daiko/index.html | フォーム本体（noindex・GTM-KG9CZ8Q4・文字サイズ切替なし） |
 | public/hfi_daiko/_assets/img/flyer.jpg | チラシ画像（フォーム最上部に表示。差し替え時は同名で上書き） |
 | public/hfi_daiko/_assets/css/form.css | フォームのCSS（変更したら index.html の `?v=` を上げてキャッシュ更新） |
-| tools/hfi_daiko/worker.js | Brevo送信Worker（担当者通知・自動返信・毎日の稼働確認メール） |
-| tools/hfi_daiko/wrangler.toml | Worker設定（Cron=毎日JST 9:00） |
+| tools/hfi_daiko/worker.js | Brevo送信Worker（担当者通知・自動返信・隔週の稼働確認メール） |
+| tools/hfi_daiko/wrangler.toml | Worker設定（Cron=毎週水曜JST 9:00に起動し、worker.js側で隔週に間引く。停止は `crons = []`） |
 | tools/hfi_daiko/.htaccess | Require all denied（Cloud Runはリポジトリ全体を配信するため必須） |
 | tools/hfi_daiko/.gitignore | .wrangler/・.dev.vars・.env を除外 |
 | public/hfi_daiko/.htaccess | HTMLキャッシュ無効化 |
@@ -46,7 +46,7 @@ npx wrangler deploy
 npx wrangler secret put BREVO_API_KEY   # 既存フォームと同じキー
 ```
 - deploy 後に表示される URL が `https://memolead-hfi-daiko.mk-cbe.workers.dev` と一致するか確認。違う場合は index.html の `CONFIG.ENDPOINT` を書き換える。
-- 通知先 `CONFIG.TO`：kazu.hasegawa@memolead.co.jp／BCC：emaweb@emanet.jp。稼働確認メール `MONITOR_TO`：matsufuji@emanet.jp（毎朝9:00）。変更したら `npx wrangler deploy`。
+- 通知先 `CONFIG.TO`：kazu.hasegawa@memolead.co.jp／BCC：emaweb@emanet.jp。稼働確認メール `MONITOR_TO`：matsufuji@emanet.jp（隔週水曜9:00。起点は `CONFIG.MONITOR_START`）。変更したら `npx wrangler deploy`。
 
 ## 計測
 送信成功時に `dataLayer.push({event:"hfi_daiko_submit", form_name, plan, course, people, value, currency:"JPY"})`。
