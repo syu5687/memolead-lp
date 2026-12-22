@@ -1,6 +1,7 @@
 # ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム
 
-- @version v0002 | 2026-12-11（_form の1ファイル構成に合わせて作り直し・配色を墨／朱に変更）
+- @version v0003 | 2026-12-22（稼働確認メールを隔週水曜9:00で開始。受付開始 OPEN: true）
+- v0002 | 2026-12-11（_form の1ファイル構成に合わせて作り直し・配色を墨／朱に変更）
 - 配置先：`/public/_form/gtn_ehou.html`（1ファイル完結・CSSはHTML内の<style>）
 - Worker：`/tools/gtn_ehou/`（.htaccess で Web 公開を拒否、.gitignore で .wrangler/ 等を除外。tools/imari-seijin と同じ形）
 - 公開URL（push後）：https://memolead-lp-665477084949.asia-northeast1.run.app/public/_form/gtn_ehou.html
@@ -12,8 +13,8 @@
 | ファイル | 内容 |
 |---|---|
 | _form/gtn_ehou.html | フォーム本体（noindex・GTM-KG9CZ8Q4）。チラシ画像は gt-nagasaki.jp のWordPress上の eho.jpg を直接表示 |
-| tools/gtn_ehou/worker.js | Brevo送信Worker（担当者通知・自動返信・毎日の稼働確認メール） |
-| tools/gtn_ehou/wrangler.toml | Worker設定（稼働確認Cronは停止中） |
+| tools/gtn_ehou/worker.js | Brevo送信Worker（担当者通知・自動返信・隔週の稼働確認メール） |
+| tools/gtn_ehou/wrangler.toml | Worker設定（Cron=毎週水曜JST 9:00に起動し、worker.js側で隔週に間引く。停止は `crons = []`） |
 | tools/gtn_ehou/.htaccess | Require all denied（Cloud Runはリポジトリ全体を配信するため必須） |
 | tools/gtn_ehou/.gitignore | .wrangler/・.dev.vars・.env を除外 |
 
@@ -27,7 +28,7 @@
 
 ## 受付開始（gtn_ehou.html の CONFIG.OPEN）
 ```js
-OPEN: false,   // 準備中：フォームは表示、送信ボタンは「ただいま準備中です」で押せない。true で受付開始
+OPEN: true,   // 受付中。false にすると準備中（フォームは表示、送信ボタンは「ただいま準備中です」で押せない）
 ```
 - 受付開始は必ず Worker デプロイ後に。
 
@@ -42,7 +43,7 @@ SOLD_OUT: false,   // true にすると チラシに黒の半透明＋「sold ou
 - 通知先 `CONFIG.TO`：shigeru.goto@memolead.co.jp・restaurant-tikusai@memolead.co.jp／BCC：emaweb@emanet.jp（本番設定。2026-12-11 に matsufuji 宛てでテスト送信済み）
 - 自動返信：件名「【ガーデンテラス長崎ホテル&リゾート】恵方巻のご予約ありがとうございました。」
 - 本文はテキスト形式（旧form-mailerと同じ文面）。HTML版も同じ内容で同時に送信。
-- 稼働確認メール：停止中（wrangler.toml の [triggers] をコメントアウト）。再開時は # を外して再デプロイ。送信先 `MONITOR_TO`：matsufuji@emanet.jp
+- 稼働確認メール：隔週水曜9:00（起点は worker.js の `CONFIG.MONITOR_START`）。停止は wrangler.toml を `crons = []` にして再デプロイ。送信先 `MONITOR_TO`：matsufuji@emanet.jp
 
 ## Worker デプロイ（初回のみ）
 ```bash
