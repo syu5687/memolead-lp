@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- @version v0004 | 2026-12-11 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
+<!-- @version v0005 | 2026-12-22 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム | /public/_form/gtn_ehou.html -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="v0004">
+<meta name="version" content="v0005">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -50,8 +50,25 @@
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sumi);background:#fff}
   textarea{min-height:120px;resize:vertical}
   .hint{display:block;font-size:12px;color:var(--ink-soft);margin:6px 0 0}
-  .qty{display:flex;align-items:center;gap:10px}
-  .qty input{width:120px;text-align:right}
+  .item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 0;border-top:1px solid var(--line)}
+  .item:last-of-type{border-bottom:1px solid var(--line)}
+  .item-name{display:block;font-size:15px;font-weight:700;line-height:1.5;color:var(--sumi)}
+  .item-price{display:block;font-size:13px;color:var(--ink-soft)}
+  .item-price b{font-size:15px;color:var(--ink)}
+  .item-limit{margin-left:8px;color:var(--shu)}
+  .qty{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px}
+  .qty input[type=text]{width:56px;padding:9px 4px;text-align:center}
+  .qty button{width:44px;height:44px;padding:0;font:inherit;font-size:20px;line-height:1;color:var(--sumi);background:#fff;border:1px solid var(--line);border-radius:2px;cursor:pointer;touch-action:manipulation}
+  .qty button:disabled{color:#c9c9c9;cursor:default}
+  .total{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 0;font-size:14px;font-weight:700;color:var(--sumi)}
+  .total b{font-size:20px}
+  .total small{font-size:12px;font-weight:400;color:var(--ink-soft)}
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .date{position:relative;display:block;cursor:pointer}
+  .date input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .date span{display:block;padding:12px 2px;font-size:15px;text-align:center;white-space:nowrap;background:var(--field);border:1px solid var(--line);border-radius:2px}
+  .date input:checked+span{font-weight:700;color:#fff;background:var(--sumi);border-color:var(--sumi)}
+  .date input:focus-visible+span,.qty button:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
   .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:34px 0 26px;padding:16px 0 0;border-top:1px solid var(--line)}
   .agree input{margin-top:4px;width:17px;height:17px;accent-color:var(--sumi)}
   .agree a{font-weight:700;text-decoration:underline}
@@ -109,11 +126,39 @@
       <input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678">
       <span class="hint">後ほど担当者より確認のお電話をいたします。</span></label>
 
-    <label class="field"><span class="lb">恵方巻きオードブル<span class="req">必須</span></span>
-      <span class="qty"><input type="text" name="boxes" id="boxes" inputmode="numeric" autocomplete="off" placeholder="例）2"><span>箱</span></span></label>
+    <div class="field" role="group" aria-labelledby="orderLb"><span class="lb" id="orderLb">ご注文数<span class="req">必須</span></span>
+      <div class="item" data-price="8000" data-max="80">
+        <label for="qtyTenku"><span class="item-name">天空巻きオードブル</span><span class="item-price"><b>8,000円</b>（税込）<span class="item-limit">80個限定</span></span></label>
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="天空巻きオードブルを1つ減らす">−</button>
+          <input type="text" name="qtyTenku" id="qtyTenku" inputmode="numeric" autocomplete="off" value="0">
+          <button type="button" data-step="1" aria-label="天空巻きオードブルを1つ増やす">＋</button>
+          <span>セット</span>
+        </div>
+      </div>
+      <div class="item" data-price="10000" data-max="20">
+        <label for="qtyNankan"><span class="item-name">恵方巻きオードブル 南関巻きセット</span><span class="item-price"><b>10,000円</b>（税込）<span class="item-limit">20個限定</span></span></label>
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="恵方巻きオードブル 南関巻きセットを1つ減らす">−</button>
+          <input type="text" name="qtyNankan" id="qtyNankan" inputmode="numeric" autocomplete="off" value="0">
+          <button type="button" data-step="1" aria-label="恵方巻きオードブル 南関巻きセットを1つ増やす">＋</button>
+          <span>セット</span>
+        </div>
+      </div>
+      <p class="total"><span>合計金額</span><span aria-live="polite"><b id="total">0</b> 円<small>（税込）</small></span></p>
+    </div>
+
+    <div class="field" role="radiogroup" aria-labelledby="pickupLb"><span class="lb" id="pickupLb">お受け取り日<span class="req">必須</span></span>
+      <div class="dates">
+        <label class="date"><input type="radio" name="pickup" value="2月1日(月)"><span>2月1日(月)</span></label>
+        <label class="date"><input type="radio" name="pickup" value="2月2日(火)"><span>2月2日(火)</span></label>
+        <label class="date"><input type="radio" name="pickup" value="2月3日(水)"><span>2月3日(水)</span></label>
+      </div>
+      <span class="hint">お受け取り時間：11:00〜20:00<br>お受け取り場所：鮨ダイニング 天空<br>お申込締切日：1月25日(月)</span>
+    </div>
 
     <label class="field"><span class="lb">備考<span class="opt">任意</span></span>
-      <textarea name="note" placeholder="受け取りのご希望など"></textarea></label>
+      <textarea name="note" placeholder="受け取り時間のご希望など"></textarea></label>
 
     <label class="agree"><input type="checkbox" id="agree"><span><a href="https://www.memolead.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>（新しいタブで開きます）に同意する</span></label>
     <button type="submit" class="btn-submit" id="submitBtn">この内容で予約する</button>
@@ -158,6 +203,36 @@ else if(!CONFIG.OPEN){
 /* 全角数字（２など）で入力されても受け付けられるよう半角に変換する */
 const toHalf=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
 
+/* 注文数の欄。空欄は0、数字以外が入っていれば NaN を返して送信時のエラーにする */
+const items=[...document.querySelectorAll(".item")].map(el=>({
+  input:el.querySelector("input"), buttons:[...el.querySelectorAll("button")],
+  name:el.querySelector(".item-name").textContent, price:Number(el.dataset.price), max:Number(el.dataset.max)
+}));
+const qtyOf=it=>{const v=toHalf(it.input.value.trim()); return v===""?0:/^\d+$/.test(v)?Number(v):NaN;};
+
+/* 合計金額と、−／＋ボタンの押せる・押せないを現在の数量に合わせる */
+function updateTotal(){
+  let total=0;
+  items.forEach(it=>{
+    const q=qtyOf(it)||0;
+    total+=q*it.price;
+    it.buttons[0].disabled=q<=0;
+    it.buttons[1].disabled=q>=it.max;
+  });
+  $("total").textContent=total.toLocaleString("ja-JP");
+}
+items.forEach(it=>{
+  it.input.addEventListener("input",updateTotal);
+  /* 初期値の0を消さずに打てるよう、タップしたら数字を選択状態にする */
+  it.input.addEventListener("focus",()=>it.input.select());
+  it.buttons.forEach(b=>b.addEventListener("click",()=>{
+    it.input.value=Math.min(it.max,Math.max(0,(qtyOf(it)||0)+Number(b.dataset.step)));
+    updateTotal();
+  }));
+});
+/* ブラウザの「戻る」で入力値が復元された場合も合計を合わせる */
+window.addEventListener("pageshow",updateTotal);
+
 function setMsg(t,cls){msg.textContent=t;msg.className="form-msg"+(cls?" "+cls:""); if(cls==="err"){msg.scrollIntoView({behavior:"smooth",block:"center"});}}
 
 form.addEventListener("submit",async e=>{
@@ -165,12 +240,16 @@ form.addEventListener("submit",async e=>{
   /* ボタンの無効化をすり抜けた送信（Enterキーなど）も止めるため、ここでも確認する */
   if(CONFIG.SOLD_OUT||!CONFIG.OPEN)return;
   const fd=new FormData(form), g=k=>(fd.get(k)||"").toString().trim();
-  const d={name:g("name"),kana:g("kana"),email:g("email"),tel:g("tel"),boxes:toHalf(g("boxes")),note:g("note"),
+  const d={name:g("name"),kana:g("kana"),email:g("email"),tel:g("tel"),qtyTenku:qtyOf(items[0]),qtyNankan:qtyOf(items[1]),pickup:g("pickup"),note:g("note"),
     formName:CONFIG.FORM_NAME,source:location.href};
   if(!d.name||!d.kana){setMsg("お名前とフリガナをご入力ください。","err");return;}
   if(!d.email||!d.tel){setMsg("メールアドレスと電話番号をご入力ください。","err");return;}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){setMsg("メールアドレスの形式をご確認ください。","err");return;}
-  if(!/^[1-9]\d*$/.test(d.boxes)){setMsg("恵方巻きオードブルの箱数を数字（1以上）でご入力ください。","err");return;}
+  if(items.some(it=>Number.isNaN(qtyOf(it)))){setMsg("ご注文数は数字でご入力ください。","err");return;}
+  if(items.every(it=>qtyOf(it)===0)){setMsg("ご注文数を1セット以上お選びください。","err");return;}
+  const over=items.find(it=>qtyOf(it)>it.max);
+  if(over){setMsg(`${over.name}は${over.max}個限定です。ご注文数をご確認ください。`,"err");return;}
+  if(!d.pickup){setMsg("お受け取り日をお選びください。","err");return;}
   if(!$("agree").checked){setMsg("プライバシーポリシーへの同意にチェックを入れてください。","err");return;}
   submitBtn.disabled=true;submitBtn.textContent="送信中…";
   try{

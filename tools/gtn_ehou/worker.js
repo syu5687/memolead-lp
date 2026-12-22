@@ -1,5 +1,5 @@
 /**
- * @version v0007 | 2026-12-22 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム送信Worker | Cloudflare Workers
+ * @version v0008 | 2026-12-22 | ガーデンテラス長崎ホテル&リゾート 恵方巻きオードブル 予約フォーム送信Worker | Cloudflare Workers
  *
  * フォーム(HTML)からのJSONを受け取り、Brevoで
  *   ①担当者へ通知 ②予約者へ確認メール(自動返信) ③任意でコンタクト登録。
@@ -36,12 +36,47 @@ var CONFIG = {
   MONITOR_SUBJECT: "【自動稼働確認】恵方巻きオードブル 予約フォーム 正常稼働中",
   FORM_NAME: "ガーデンテラス長崎 恵方巻きオードブル 予約フォーム",
   FORM_URL: "https://memolead-lp-665477084949.asia-northeast1.run.app/public/_form/gtn_ehou.html",
-  REQUIRED: ["name", "kana", "email", "tel", "boxes"]
+  REQUIRED: ["name", "kana", "email", "tel"],
+  // 商品・受取日（gtn_ehou.html の表示と必ず同じ内容にする）
+  ITEMS: [
+    { key: "qtyTenku", name: "天空巻きオードブル", price: 8000, max: 80 },
+    { key: "qtyNankan", name: "恵方巻きオードブル 南関巻きセット", price: 10000, max: 20 }
+  ],
+  PICKUP_DATES: ["2月1日(月)", "2月2日(火)", "2月3日(水)"],
+  PICKUP_TIME: "11:00〜20:00",
+  PICKUP_PLACE: "鮨ダイニング 天空"
 };
 
 var BREVO_EMAIL = "https://api.brevo.com/v3/smtp/email";
 var BREVO_CONTACT = "https://api.brevo.com/v3/contacts";
 var COLOR = "#14284b";
+
+// 更新前のフォーム（箱数のみ）を開いたままのお客様からの送信かどうか
+function isOldForm(d) {
+  return d.boxes !== undefined && CONFIG.ITEMS.every((it) => d[it.key] === undefined);
+}
+
+// 注文内容のチェック。問題があればエラー名、なければ null を返す（フォームを経由しない不正な値を弾くため）
+function checkOrder(d) {
+  if (isOldForm(d)) return /^[1-9]\d*$/.test(String(d.boxes)) ? null : "invalid boxes";
+  if (!CONFIG.ITEMS.every((it) => Number.isInteger(d[it.key]) && d[it.key] >= 0 && d[it.key] <= it.max)) return "invalid quantity";
+  if (CONFIG.ITEMS.every((it) => d[it.key] === 0)) return "no items";
+  if (!CONFIG.PICKUP_DATES.includes(d.pickup)) return "invalid pickup";
+  return null;
+}
+
+// 注文内容の行。合計金額はブラウザから受け取らず、ここの単価で計算する（金額の改ざん防止）
+function buildOrder(d) {
+  if (isOldForm(d)) return [["【恵方巻きオードブル】", `${d.boxes} 箱`]];
+  const ordered = CONFIG.ITEMS.filter((it) => d[it.key] > 0);
+  const total = ordered.reduce((sum, it) => sum + it.price * d[it.key], 0);
+  return [
+    ...ordered.map((it) => [`【${it.name}】`, `${d[it.key]} セット`]),
+    ["【合計金額】", `${total.toLocaleString("ja-JP")}円（税込）`],
+    ["【お受け取り日】", `${d.pickup} ${CONFIG.PICKUP_TIME}`],
+    ["【お受け取り場所】", CONFIG.PICKUP_PLACE]
+  ];
+}
 
 // 送信内容ブロック（管理側・お客様側で共通）。複数行の備考は2行目以降も全角スペースで字下げする
 // 項目ごとに空行を1行入れて、見出しと値のまとまりを見分けやすくする
@@ -51,7 +86,7 @@ function buildDetail(d) {
     ["【名前】", indent(`${d.name}（${d.kana}）`)],
     ["【メールアドレス】", indent(d.email)],
     ["【電話番号】", indent(d.tel)],
-    ["【恵方巻きオードブル】", indent(`${d.boxes} 箱`)],
+    ...buildOrder(d).map(([label, value]) => [label, indent(value)]),
     ["【備考】", indent(d.note || "")]
   ].map((item) => item.join("\n")).join("\n\n");
 }
@@ -80,8 +115,8 @@ export default {
       if (!env.BREVO_API_KEY) return json({ ok: false, error: "BREVO_API_KEY 未設定" }, 500);
       const d = await request.json();
       for (const k of CONFIG.REQUIRED) if (!d[k]) return json({ ok: false, error: `missing ${k}` }, 400);
-      // 箱数は1以上の整数のみ受け付ける（フォームを経由しない不正な値を弾くため）
-      if (!/^[1-9]\d*$/.test(String(d.boxes))) return json({ ok: false, error: "invalid boxes" }, 400);
+      const orderError = checkOrder(d);
+      if (orderError) return json({ ok: false, error: orderError }, 400);
 
       const validEmail = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e || ""));
       const emailOk = validEmail(d.email);   // 不正なメールでも担当者通知だけは必ず届くようにする
