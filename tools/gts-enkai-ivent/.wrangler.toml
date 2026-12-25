@@ -1,0 +1,10 @@
+name = "memolead-gts-enkai-ivent"
+main = ".worker.mjs"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+
+[[ratelimits]]
+name = "SUBMISSIONS"
+namespace_id = "82651"
+simple = { limit = 10, period = 60 }

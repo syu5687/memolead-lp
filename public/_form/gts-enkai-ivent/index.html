@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://memolead-kenou-event.mk-cbe.workers.dev https://memolead-gts-enkai-ivent.mk-cbe.workers.dev https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<title>ご宴会に参加された方へ｜挙式のご相談｜メモリード</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#332d28;font:16px/1.75 "Yu Gothic Medium",sans-serif;border-top:4px solid #9c7957}main{width:min(700px,94%);margin:36px auto 70px}header{text-align:center;margin-bottom:28px}svg{display:block;margin:0 auto 12px}header p{letter-spacing:.1em;margin:0;color:#73573d;font-size:14px}h1,h2{font-family:"Yu Mincho",serif;font-weight:500;letter-spacing:.09em;margin:4px 0}h1{font-size:clamp(26px,5vw,36px)}article{background:white;border:1px solid #e7ded4;padding:clamp(18px,6vw,48px);border-radius:8px}p{margin:0 0 18px}label,dt{display:block;font-weight:bold;margin:22px 0 7px}small{font-size:12px;color:#913f32;margin-left:10px;font-weight:500}label:last-of-type small{color:#625f5b}input,select,textarea,button{display:block;font:inherit;color:inherit;background:white;padding:11px 13px;border:1px solid #bfb7ae;border-radius:5px;width:100%;min-width:0}#zip{max-width:240px}textarea{resize:vertical}button{background:#654934;color:white;font-weight:bold;border-color:#654934;cursor:pointer;margin:18px auto 0;max-width:390px}button:disabled{background:#e4dfda;border-color:#e4dfda;color:#59534d;cursor:default}#back{background:white;color:#654934}details,#hint{font-size:14px;color:#554c44;margin-top:8px}details{margin:24px 0}summary{cursor:pointer}details div{margin-top:12px;max-height:230px;overflow:auto}h3{font-size:1em}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7ded4;padding-bottom:12px}#status,#error{color:#8b342a}#status:empty,#error:empty{display:none}:focus-visible{outline:3px solid #237477;outline-offset:3px}[hidden]{display:none}footer{text-align:center;margin:24px;letter-spacing:.14em;color:#685a4d}
+</style></head><body><main><header>
+<svg width="78" height="48" viewBox="0 0 78 48" fill="none" stroke="#957347" stroke-width="1.5" aria-hidden="true"><circle cx="29" cy="27" r="17"/><circle cx="49" cy="27" r="17"/><path d="M45 10l-4-5 3-4h10l3 4-4 5M42 5h14M46 5l3 5 3-5"/></svg>
+<p>ご宴会に参加された方へ</p><h1>挙式のご相談</h1></header>
+<article><section id="edit"><p>ご参加いただき、ありがとうございます。<br>備考以外はすべてご入力ください。</p>
+<p id="status" role="status">受付状況を確認しています。</p>
+<form id="form" method="post">
+<label for="group">参加された団体名<small>必須</small></label>
+<input id="group" name="group" required maxlength="100" autocomplete="organization" placeholder="例）株式会社〇〇">
+<label for="fullName">お名前<small>必須</small></label>
+<input id="fullName" name="fullName" required maxlength="80" autocomplete="name" placeholder="例）山田 花子">
+<label for="kana">ふりがな<small>必須</small></label>
+<input id="kana" name="kana" required maxlength="100" placeholder="例）やまだ はなこ">
+<label for="zip">郵便番号<small>必須</small></label>
+<input id="zip" name="zip" required maxlength="9" inputmode="numeric" autocomplete="postal-code" placeholder="例）840-0001"><div id="hint" role="status">7桁の郵便番号から住所を自動入力します。</div>
+<label for="address">住所<small>必須</small></label>
+<input id="address" name="address" required maxlength="250" autocomplete="street-address" placeholder="都道府県・市区町村・番地・建物名">
+<label for="phone">電話番号<small>必須</small></label>
+<input id="phone" name="phone" required maxlength="20" type="tel" autocomplete="tel" placeholder="例）090-1234-5678">
+<label for="email">メールアドレス<small>必須</small></label>
+<input id="email" name="email" required maxlength="254" type="email" autocomplete="email" placeholder="例）hanako@example.jp">
+<label for="month">挙式希望時期<small>必須</small></label>
+<select id="month" name="month" required><option value="">年月を選択してください</option></select>
+<label for="notes">備考<small>任意</small></label>
+<textarea id="notes" name="notes" maxlength="1000" rows="4" placeholder="ご質問やご希望など"></textarea>
+<details><summary>個人情報保護方針</summary><div tabindex="0">
+<p>当社は、冠婚葬祭を主たる業務とし当社が提供するサ－ビスを安心してお客様にご利用いただけるよう、当社の業務における全ての個人情報をより厳正に取扱うため社員等が遵守すべき行動基準として個人情報保護方針を定め、その遵守の徹底を図ります。</p>
+<p>全従業員すべてがこの方針に従い、個人情報の適切な取扱いと管理を行い改善していくことを宣言いたします。</p>
+<h3>1.事業の内容及び規模を考慮した適切な個人情報の取得、利用及び提供</h3>
+<p>当社は、個人情報を取得するにあたり、利用目的を特定するとともに、法で定める場合を除き、その利用目的の達成に必要な範囲内において利用いたします。<br>なお、当社の事業内容は、以下の通りです。</p>
+<ul class="privacy-items"><li>（1）冠婚葬祭業及び冠婚葬祭の会員募集に関する業務</li><li>（2）互助会掛金の回収および案内に関する業務</li><li>（3）少額短期保険募集代理店としての保険募集および案内に関する業務</li><li>（4）前各号に付随する一切の業務</li></ul>
+<p>また、当社は特定された個人情報の利用目的の達成に必要な範囲を超えた個人情報の取扱い（目的外利用）を行いません。</p>
+<p>提供を必要とする場合は、本人の同意を得て、「個人情報保護マネジメントシステムの要求事項」に準拠したマネジメントシステムを遵守し、厳正な管理の下で行います。</p>
+<h3>2.個人情報の適切な取扱い</h3>
+<p>当社は、個人情報の取扱いに関し、JIS Q 15001：2006 の要求事項、法令「個人情報保護法（平成 17 年 4 月施行）（以下、「法」という。）」及び社団法人全日本冠婚葬祭互助協会が定める指針、その他の規範を遵守いたします。<br>また、当社役員・全従業員がこれを「理解」・「徹底」し、個人情報保護の実現を図るため、継続的に実施し、維持しかつ改善いたします。</p>
+<h3>3.個人情報の漏えい、滅失又はき損の防止及び是正について</h3>
+<p>当社は、組織的安全措置、物理的安全措置、技術的安全措置を講じ、個人情報の安全性及び正確性を確保するために諸政策を実行し、是正いたします。</p>
+<ul class="privacy-items"><li>（1）組織的安全措置について<p>情報管理の役割、責任の明確化、従業員の監督、安全管理諸規程の策定、監督を行うものとします</p></li><li>（2）物理的安全措置について<p>漏えい、滅失又はき損防止のための対策を行うものとします。</p></li><li>（3）技術的安全措置について<p>システム上の利用を定め、正確性・安全性の管理を行うものとします。</p></li></ul>
+<h3>4.苦情及び相談への対応について</h3>
+<p>当社は、法で定める苦情・開示請求等手続に関して、当社規程・手順に基づき対応いたします。お客様及び役員及び全従業員ご自身の情報開示をご希望される場合には、お申し出が本人であることを確認した上で、合理的な期間及び範囲で回答いたします。<br>(以下、枠内参照)</p>
+<h3>5.個人情報保護マネジメントシステムの継続的改善</h3>
+<p>基本方針及び個人情報管理規程等については、法令等の改廃や情勢変化等により適宜変更します。</p>
+<p>平成17年 4月 1日 制定<br>令和 2年 6月 1日 改定</p>
+<p>株式会社メモリード<br>代表取締役社長 吉田 昌敬</p>
+</div></details>
+<p>ご入力いただいた情報は、挙式のご相談への対応とご連絡に使用します。</p>
+<button>入力内容を確認する</button></form></section>
+<section id="review" hidden><h2 tabindex="-1">入力内容の確認</h2><dl id="list"></dl>
+<div id="bot"></div><p id="error" role="alert"></p>
+<button id="send" disabled>この内容で送信する</button><button id="back">入力内容を修正する</button></section>
+<section id="done" hidden><h2 tabindex="-1">送信が完了しました</h2><p>ご相談いただき、ありがとうございます。<br>担当者よりご連絡いたします。</p></section>
+</article><footer>メモリード</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const api='https://memolead-gts-enkai-ivent.mk-cbe.workers.dev/api/';
+const month=new Date(Date.now()+32400000);
+for(let i=0;i<60;i++){
+ const date=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+i,1));
+ $('month').add(new Option(date.getUTCFullYear()+'年'+(date.getUTCMonth()+1)+'月',date.toISOString().slice(0,7)));
+}
+let seq=0,original='',payload,ready=false,token='',widget=null,busy=false;
+const digits=v=>v.normalize('NFKC').replace(/[\sー‐‑−–—()-]/g,'');
+$('zip').oninput=async()=>{
+ const n=++seq,zip=digits($('zip').value);
+ if(original && $('address').value===original)$('address').value='';
+ original='';
+ $('hint').textContent='7桁の郵便番号から住所を自動入力します。';
+ if(!/^\d{7}$/.test(zip))return;
+ $('hint').textContent='住所を検索しています。';
+ try{
+ const r=await fetch('https://memolead-kenou-event.mk-cbe.workers.dev/api/postcode?code='+zip,{signal:AbortSignal.timeout(7500)});
+ const data=await r.json();
+ if(!r.ok||data.addresses?.length!==1)throw Error();
+ if(n!==seq)return;
+ if(!$('address').value.trim()){
+ original=$('address').value=data.addresses[0];
+ $('hint').textContent='番地・建物名を続けてご入力ください。';
+ }else $('hint').textContent='住所をご確認ください。';
+ }catch{if(n===seq)$('hint').textContent='住所を自動入力できませんでした。住所を直接ご入力ください。'}
+};
+$('form').addEventListener('input',e=>e.target.setCustomValidity(''));
+function check(d){
+ for(const k in d)if(k!=='notes'&&!d[k])return [k,'入力してください。'];
+ if(!/^[ぁ-ゖァ-ヺー・ 　]+$/u.test(d.kana)||!/[ぁ-ゖァ-ヺ]/u.test(d.kana))return ['kana','ひらがな、またはカタカナで入力してください。'];
+ if(!/^\d{7}$/.test(d.zip))return ['zip','郵便番号は7桁で入力してください。'];
+ if(!/^0\d{9,10}$/.test(d.phone))return ['phone','電話番号は0から始まる10桁または11桁で入力してください。'];
+ if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(d.email))return ['email','メールアドレスをご確認ください。'];
+}
+async function statusCheck(){
+ try{
+ const r=await fetch(api+'status',{signal:AbortSignal.timeout(6000)});
+ ready=r.ok&&(await r.json()).open===true;
+ }catch{ready=false}
+ $('status').textContent=ready?'':'現在、送信受付は準備中です。入力内容の確認までお試しいただけます。';
+}
+statusCheck();
+function verify(){
+ if($('review').hidden||widget!==null)return;
+ if(!window.turnstile){
+ const script=document.createElement('script');
+ script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+ script.onload=()=>turnstile.ready(verify);
+ script.onerror=()=>$('error').textContent='認証を読み込めません。通信環境をご確認ください。';
+ document.head.append(script);return;
+ }
+ widget=turnstile.render('#bot',{sitekey:'0x4AAAAAAFy_kgZm4s3gK5cH',action:'gts_enkai',size:'flexible',language:'ja',
+ callback:t=>{token=t;$('send').disabled=busy},'expired-callback':()=>{token='';$('send').disabled=true}});
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData($('form')));
+ for(const k in d)d[k]=d[k].trim();
+ d.zip=digits(d.zip);d.phone=digits(d.phone);d.kana=d.kana.normalize('NFKC');
+ const invalid=check(d);
+ if(invalid){const el=$(invalid[0]);el.setCustomValidity(invalid[1]);el.reportValidity();return}
+ seq++;
+ $('list').replaceChildren();
+ for(const [k,v] of Object.entries(d)){
+ const dt=document.createElement('dt'),dd=document.createElement('dd');
+ dt.textContent=$(k).labels[0].firstChild.textContent;
+ dd.textContent=k==='month'?$('month').selectedOptions[0].textContent:v||'記入なし';
+ $('list').append(dt,dd);
+ }
+ if(!payload||Object.keys(d).some(k=>payload[k]!==d[k]))payload={...d,id:crypto.randomUUID()};
+ $('edit').hidden=true;$('review').hidden=false;$('review').firstElementChild.focus();
+ $('error').textContent='';
+ if(!ready)await statusCheck();
+ if(ready)verify();else $('error').textContent='現在、送信受付は準備中です。まだ送信されていません。';
+};
+$('back').onclick=()=>{
+ if(widget!==null)turnstile.remove(widget);
+ widget=null;token='';$('send').disabled=true;
+ $('review').hidden=true;$('edit').hidden=false;$('group').focus();
+};
+$('send').onclick=async()=>{
+ if(!token||busy||!ready)return;
+ busy=true;$('send').disabled=$('back').disabled=true;$('send').textContent='送信中…';
+ try{
+ const r=await fetch(api+'submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,token}),signal:AbortSignal.timeout(30000)});
+ if(!r.ok||!(await r.json()).ok)throw Error();
+ $('review').hidden=true;$('done').hidden=false;$('done').firstElementChild.focus();
+ $('form').reset();$('list').replaceChildren();payload=null;turnstile.remove(widget);
+ }catch{
+ $('error').textContent='送信完了を確認できませんでした。しばらくしてから再度お試しください。';
+ busy=false;token='';$('back').disabled=false;$('send').textContent='この内容で送信する';turnstile.reset(widget);
+ }
+};
+</script></body></html>
