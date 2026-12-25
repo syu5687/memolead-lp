@@ -19,13 +19,13 @@ async function handle(req,env) {
   if(req.method==='OPTIONS')return reply(200,{});
   const path=new URL(req.url).pathname;
   const open=Boolean(env.BREVO_API_KEY && env.TURNSTILE_SECRET && env.SUBMISSIONS);
-  if(path==='/api/status' && req.method==='GET')return reply(200,{open});
-  if(path!=='/api/submit'||req.method!=='POST')return reply(404);
+  if(path==='/gts-enkai-ivent/api/status' && req.method==='GET')return reply(200,{open});
+  if(path!=='/gts-enkai-ivent/api/submit'||req.method!=='POST')return reply(404);
   if(!open)return reply(503);
   if(!/^application\/json\b/i.test(req.headers.get('Content-Type')||''))return reply(415);
   if(Number(req.headers.get('Content-Length')||Infinity)>16384)return reply(413);
   const ip=req.headers.get('CF-Connecting-IP')||'unknown';
-  if(!(await env.SUBMISSIONS.limit({key:ip})).success)return reply(429);
+  if(!(await env.SUBMISSIONS.limit({key:'gts:'+ip})).success)return reply(429);
   const d=await req.json().catch(()=>null);
   if(!valid(d))return reply(400);
   const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:d.token,remoteip:ip}),signal:AbortSignal.timeout(8000)});
