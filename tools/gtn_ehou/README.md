@@ -48,7 +48,7 @@ SOLD_OUT: false,   // true にすると チラシに黒の半透明＋「sold ou
 
 ## メール
 - 管理側：件名「【GTN】恵方巻に予約が入りました」／Reply-Toなし（旧form-mailerと同じ。予約者に変える場合は worker.js の `ADMIN_REPLY_TO_CUSTOMER: true`）
-- 通知先 `CONFIG.TO`：shigeru.goto@memolead.co.jp・restaurant-tikusai@memolead.co.jp／BCC：emaweb@emanet.jp（本番設定。2026-12-11 に matsufuji 宛てでテスト送信済み）
+- 通知先 `CONFIG.TO`：shigeru.goto@memolead.co.jp のみ／BCC：emaweb@emanet.jp（本番設定。2026-12-25 に変更・本番フォームから送信テスト済み）
 - 自動返信：件名「【ガーデンテラス長崎ホテル&リゾート】恵方巻のご予約ありがとうございました。」
 - 本文はテキスト形式（旧form-mailerと同じ文面）。HTML版も同じ内容で同時に送信。
 - 稼働確認メール：隔週水曜9:00（起点は worker.js の `CONFIG.MONITOR_START`）。停止は wrangler.toml を `crons = []` にして再デプロイ。送信先 `MONITOR_TO`：matsufuji@emanet.jp

@@ -12,10 +12,7 @@
 var CONFIG = {
   // 管理者への通知先（旧form-mailerの「常に送信」と同じ）
   // 本番の通知先。テスト時は matsufuji@emanet.jp のみ・BCCなしにして再デプロイ（2026-12-11 テスト済み）
-  TO: [
-    "shigeru.goto@memolead.co.jp",
-    "restaurant-tikusai@memolead.co.jp"
-  ],
+  TO: ["shigeru.goto@memolead.co.jp"],
   CC: [],
   BCC: ["emaweb@emanet.jp"],
   FROM_NAME: "ガーデンテラス長崎ホテル&リゾート",
