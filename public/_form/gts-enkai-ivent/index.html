@@ -106,12 +106,14 @@ function verify(){
  if(!window.turnstile){
  const script=document.createElement('script');
  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
- script.onload=()=>turnstile.ready(verify);
+ script.onload=verify;
  script.onerror=()=>$('error').textContent='認証を読み込めません。通信環境をご確認ください。';
  document.head.append(script);return;
  }
  widget=turnstile.render('#bot',{sitekey:'0x4AAAAAAFy_kgZm4s3gK5cH',action:'gts_enkai',size:'flexible',language:'ja',
- callback:t=>{token=t;$('send').disabled=busy},'expired-callback':()=>{token='';$('send').disabled=true}});
+ callback:t=>{token=t;$('error').textContent='';$('send').disabled=busy},
+ 'error-callback':()=>{token='';$('send').disabled=true;$('error').textContent='認証に失敗しました。通信環境をご確認のうえ、入力画面に戻って再度お試しください。'},
+ 'expired-callback':()=>{token='';$('send').disabled=true}});
 }
 $('form').onsubmit=async e=>{
  e.preventDefault();
