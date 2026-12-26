@@ -10,7 +10,7 @@
 </style></head><body><main><header>
 <svg width="78" height="48" viewBox="0 0 78 48" fill="none" stroke="#957347" stroke-width="1.5" aria-hidden="true"><circle cx="29" cy="27" r="17"/><circle cx="49" cy="27" r="17"/><path d="M45 10l-4-5 3-4h10l3 4-4 5M42 5h14M46 5l3 5 3-5"/></svg>
 <p>ご宴会に参加された方へ</p><h1>結婚式プレゼント応募</h1></header>
-<article><section id="edit"><p>ご参加いただき、ありがとうございます。<br>備考以外はすべてご入力ください。</p>
+<article><section id="edit"><p>ご宴会にご参加いただき、ありがとうございます。<br>備考以外はすべてご入力ください。</p>
 <p id="status" role="status">受付状況を確認しています。</p>
 <form id="form" method="post">
 <label for="group">参加された団体名<small>必須</small></label>
@@ -51,12 +51,12 @@
 <p>平成17年 4月 1日 制定<br>令和 2年 6月 1日 改定</p>
 <p>株式会社メモリード<br>代表取締役社長 吉田 昌敬</p>
 </div></details>
-<p>ご入力いただいた情報は、挙式のご相談への対応とご連絡に使用します。</p>
+<p>ご入力いただいた情報は、結婚式プレゼントの応募受付と、ご応募に関するご連絡に使用します。</p>
 <button>入力内容を確認する</button></form></section>
 <section id="review" hidden><h2 tabindex="-1">入力内容の確認</h2><dl id="list"></dl>
 <div id="bot"></div><p id="error" role="alert"></p>
-<button id="send" disabled>この内容で送信する</button><button id="back">入力内容を修正する</button></section>
-<section id="done" hidden><h2 tabindex="-1">送信が完了しました</h2><p>ご相談いただき、ありがとうございます。<br>担当者よりご連絡いたします。</p></section>
+<button id="send" disabled>この内容で応募する</button><button id="back">入力内容を修正する</button></section>
+<section id="done" hidden><h2 tabindex="-1">応募が完了しました</h2><p>結婚式プレゼントにご応募いただき、ありがとうございます。<br>担当者よりご連絡いたします。</p></section>
 </article><footer>ガーデンテラス佐賀ホテル&amp;リゾート</footer></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -99,7 +99,7 @@ async function statusCheck(){
  const r=await fetch(api+'status',{signal:AbortSignal.timeout(6000)});
  ready=r.ok&&(await r.json()).open===true;
  }catch{ready=false}
- $('status').textContent=ready?'':'現在、送信受付は準備中です。入力内容の確認までお試しいただけます。';
+ $('status').textContent=ready?'':'現在、応募受付は準備中です。入力内容の確認までお試しいただけます。';
 }
 statusCheck();
 function verify(){
@@ -135,7 +135,7 @@ $('form').onsubmit=async e=>{
  $('edit').hidden=true;$('review').hidden=false;$('review').firstElementChild.focus();
  $('error').textContent='';
  if(!ready)await statusCheck();
- if(ready)verify();else $('error').textContent='現在、送信受付は準備中です。まだ送信されていません。';
+ if(ready)verify();else $('error').textContent='現在、応募受付は準備中です。応募はまだ完了していません。';
 };
 $('back').onclick=()=>{
  if(widget!==null)turnstile.remove(widget);
@@ -151,8 +151,8 @@ $('send').onclick=async()=>{
  $('review').hidden=true;$('done').hidden=false;$('done').firstElementChild.focus();
  $('form').reset();$('list').replaceChildren();payload=null;turnstile.remove(widget);
  }catch{
- $('error').textContent='送信完了を確認できませんでした。しばらくしてから再度お試しください。';
- busy=false;token='';$('back').disabled=false;$('send').textContent='この内容で送信する';turnstile.reset(widget);
+ $('error').textContent='応募の完了を確認できませんでした。しばらくしてから再度お試しください。';
+ busy=false;token='';$('back').disabled=false;$('send').textContent='この内容で応募する';turnstile.reset(widget);
  }
 };
 </script></body></html>

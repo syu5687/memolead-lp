@@ -33,7 +33,7 @@ async function handle(req,env) {
   if(!check.ok||!proof.success||proof.hostname!==new URL(origin).hostname||proof.action!=='gts_enkai')return reply(403);
   const lines=Object.entries(labels).map(([key,label])=>label+'：'+(key==='month'?d.month.replace('-','年')+'月':d[key]||'記入なし'));
   const mail={sender:{name:'メモリード',email:'noreply@nfz33.com'},to:[{email:'oomachi-kai@memolead.co.jp'}],replyTo:{email:d.email},
-    subject:'【GTS】ご宴会参加者様からの挙式のご相談',textContent:lines.join('\n')+'\n受付番号：'+d.id,headers:{idempotencyKey:d.id}};
+    subject:'【GTS】結婚式プレゼント応募',textContent:'ガーデンテラス佐賀ホテル&リゾート\nご宴会に参加された方から、結婚式プレゼントへの応募がありました。\n\n【応募内容】\n'+lines.join('\n')+'\n受付番号：'+d.id,headers:{idempotencyKey:d.id}};
   const res=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(mail),signal:AbortSignal.timeout(12000)});
   const result=await res.json();
   return (res.ok && result.messageId) || (res.status===400 && result.code==='duplicate_parameter' && /idempotency/i.test(result.message||'')) ? reply(200,{ok:true}) : reply(502);
